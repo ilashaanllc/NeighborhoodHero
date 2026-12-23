@@ -25,8 +25,30 @@ export const ogImage = {
   alt: 'Neighborhood Hero: Your Yard, Rescued. A brick house on a freshly mowed lawn.',
 }
 
-/** Genuine, attributable customer reviews. The reviews section stays hidden while this is empty. */
-export const reviews: { quote: string; name: string; city?: string }[] = []
+/**
+ * Copied word for word from the business's previous website, which gives no customer names.
+ * TODO before launch: the owner must confirm these are from real customers, or empty this list.
+ * The reviews section stays hidden while the list is empty.
+ */
+export const reviews: { quote: string; name: string; city?: string }[] = [
+  { quote: 'Haseeb was responsive, fair, and made our front yard look new again.', name: 'Local homeowner' },
+  { quote: 'The edging and cleanup were excellent. Very professional and easy to schedule.', name: 'Residential customer' },
+  { quote: 'Great communication and clean work for our small commercial property.', name: 'Small business client' },
+]
+
+/** Finished jobs. The photos already carry their own Before and After labels. */
+export const work = [
+  {
+    src: '/images/work/fence-painted.webp',
+    caption: 'Fence painting',
+    alt: 'Wood fence half repainted: faded, peeling red on the left, fresh dark blue on the right',
+  },
+  {
+    src: '/images/work/fence-stained.webp',
+    caption: 'Fence staining',
+    alt: 'Wood fence before and after staining: gray, weathered boards, then an even warm brown',
+  },
+]
 
 export const services = [
   {
@@ -55,5 +77,8 @@ export const services = [
     description: 'A full reset for neglected yards: weeds, brush, debris and everything between.',
   },
 ] as const
+
+/** Choices in the estimate form: every service, plus a catch-all for jobs without their own page. */
+export const estimateOptions = [...services.map(({ id, name }) => ({ id: id as string, name: name as string })), { id: 'other', name: 'Something else' }]
 
 export type ServiceId = (typeof services)[number]['id']

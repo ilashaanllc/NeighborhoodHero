@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, ImagePlus, Loader2, Phone, X } from 'lucide-react'
 import { PHOTO_LIMITS, estimateSchema, fieldErrors, type EstimateErrors } from '@/lib/estimate-schema'
-import { services, site, type ServiceId } from '@/lib/site'
+import { estimateOptions, site, type ServiceId } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 type Photo = { id: string; file: File; preview: string }
@@ -255,7 +255,7 @@ export function EstimateForm({ defaultService }: { defaultService?: ServiceId })
             What do you need? <span aria-hidden="true">*</span>
           </legend>
           <div className="flex flex-wrap gap-2">
-            {services.map((s) => (
+            {estimateOptions.map((s) => (
               <label key={s.id} className="cursor-pointer">
                 <input type="checkbox" name="services" value={s.id} defaultChecked={s.id === defaultService} className="peer sr-only" />
                 <span className="flex min-h-11 items-center rounded-full border-2 border-input bg-card px-4 font-semibold text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">

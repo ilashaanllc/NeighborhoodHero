@@ -48,7 +48,11 @@ export function Owner() {
       </div>
 
       {reviews.length > 0 && (
-        <ul aria-label="Customer reviews" className="mx-auto mt-16 grid max-w-6xl gap-10 md:grid-cols-3">
+        <div className="mx-auto mt-16 max-w-6xl border-t border-input pt-12 md:mt-24 md:pt-16">
+          <h2 className="mb-8 text-balance font-heading text-3xl font-extrabold tracking-tight text-primary md:text-4xl">
+            What neighbors are saying
+          </h2>
+          <ul className="grid gap-10 md:grid-cols-3">
           {reviews.map((review) => (
             <li key={review.quote}>
               <figure className="flex flex-col gap-3">
@@ -62,7 +66,8 @@ export function Owner() {
               </figure>
             </li>
           ))}
-        </ul>
+          </ul>
+        </div>
       )}
     </section>
   )

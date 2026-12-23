@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { services } from './site'
+import { estimateOptions } from './site'
 
-const serviceIds = services.map((s) => s.id) as [string, ...string[]]
+const serviceIds = estimateOptions.map((s) => s.id) as [string, ...string[]]
 
 export const PHOTO_LIMITS = {
   maxFiles: 5,

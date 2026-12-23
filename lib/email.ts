@@ -1,6 +1,6 @@
 import 'server-only'
 import type { EstimateInput } from './estimate-schema'
-import { services, site } from './site'
+import { estimateOptions, site } from './site'
 
 export type EstimatePhoto = { filename: string; contentType: string; content: Buffer }
 
@@ -10,7 +10,7 @@ const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 function serviceNames(ids: string[]) {
-  return ids.map((id) => services.find((s) => s.id === id)?.name ?? id).join(', ')
+  return ids.map((id) => estimateOptions.find((s) => s.id === id)?.name ?? id).join(', ')
 }
 
 function buildEmail(data: EstimateInput) {
