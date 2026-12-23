@@ -40,16 +40,16 @@ export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: stri
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-background px-5 md:px-12 lg:px-20"
+      className="sticky top-0 z-40 flex h-16 items-center justify-between bg-hero px-5 text-hero-foreground md:px-12 lg:px-20"
     >
-      <a href="/" className="text-primary" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
+      <a href="/" className="text-hero-foreground" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
         <Logo />
       </a>
       <nav aria-label="Main" className="hidden lg:block">
-        <ul className="flex items-center gap-8 text-sm font-semibold text-foreground">
+        <ul className="flex items-center gap-8 text-sm font-semibold">
           {nav.map((item) => (
             <li key={item.href}>
-              <a href={item.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-primary hover:underline">
+              <a href={item.href} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
                 {item.label}
               </a>
             </li>
@@ -59,7 +59,7 @@ export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: stri
       <div className="flex items-center gap-2">
         <a
           href={site.phoneHref}
-          className="hidden min-h-11 items-center gap-2 rounded-full border-2 border-primary px-4 text-sm font-bold tabular-nums text-primary transition-colors hover:bg-primary hover:text-primary-foreground md:inline-flex"
+          className="hidden min-h-11 items-center gap-2 rounded-button px-1 text-base font-bold tabular-nums underline-offset-4 hover:underline md:inline-flex"
         >
           <Phone className="size-4" aria-hidden="true" />
           {site.phoneDisplay}
@@ -71,7 +71,7 @@ export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: stri
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
-          className="-mr-2 flex size-11 items-center justify-center rounded-full text-primary hover:bg-secondary lg:hidden"
+          className="-mr-2 flex size-11 items-center justify-center rounded-button hover:bg-hero-foreground/10 lg:hidden"
         >
           {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
         </button>
@@ -80,7 +80,7 @@ export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: stri
         id="mobile-menu"
         aria-label="Mobile"
         className={cn(
-          'absolute inset-x-0 top-full border-b border-border bg-background px-5 pb-4 pt-2 shadow-lg md:px-12 lg:hidden',
+          'absolute inset-x-0 top-full bg-hero px-5 pb-4 pt-2 shadow-lg md:px-12 lg:hidden',
           !open && 'hidden',
         )}
       >
@@ -90,7 +90,7 @@ export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: stri
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center font-heading text-xl font-extrabold text-primary"
+                className="flex min-h-12 items-center font-heading text-xl font-extrabold"
               >
                 {item.label}
               </a>

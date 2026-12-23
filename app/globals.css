@@ -25,6 +25,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-muted: var(--hero-muted);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
+  --radius-button: 0.625rem;
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -57,6 +64,13 @@
   --border: #ddd5c4;
   --input: #c9bfab;
   --ring: #e8772e;
+  --hero: #cbe6f5;
+  --hero-foreground: #0f3324;
+  --hero-muted: #33524a;
+  --action: #b5380f;
+  --action-foreground: #ffffff;
+  --logo-tile: #194c29;
+  --logo-letters: #ffffff;
   --radius: 1rem;
 }
 
