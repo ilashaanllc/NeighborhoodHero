@@ -6,15 +6,15 @@ import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { Logo } from './logo'
 
-const nav = [
-  { href: '#results', label: 'Results' },
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'How it works' },
-  { href: '#owner', label: 'About' },
-  { href: '#estimate', label: 'Free estimate' },
+const sections = [
+  { href: '/#results', label: 'Results' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#process', label: 'How it works' },
+  { href: '/#owner', label: 'About' },
 ]
 
-export function SiteHeader() {
+export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: string }) {
+  const nav = [...sections, { href: estimateHref, label: 'Free estimate' }]
   const [open, setOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -42,7 +42,7 @@ export function SiteHeader() {
       ref={headerRef}
       className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-background px-5 md:px-12 lg:px-20"
     >
-      <a href="#top" className="text-primary" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
+      <a href="/" className="text-primary" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
         <Logo />
       </a>
       <nav aria-label="Main" className="hidden lg:block">

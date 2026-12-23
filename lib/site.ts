@@ -18,6 +18,13 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://neighborhoodherollc.com',
 }
 
+export const ogImage = {
+  url: '/images/og.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'Neighborhood Hero: Your Yard, Rescued. A brick house on a freshly mowed lawn.',
+}
+
 /** Genuine, attributable customer reviews. The reviews section stays hidden while this is empty. */
 export const reviews: { quote: string; name: string; city?: string }[] = []
 
@@ -30,7 +37,7 @@ export const services = [
   {
     id: 'tree-trimming',
     name: 'Tree Trimming',
-    description: 'Overgrown limbs shaped back, cleared from roofs, walkways and power lines.',
+    description: 'Overgrown limbs shaped back, cleared from roofs and walkways.',
   },
   {
     id: 'leaf-cleanup',

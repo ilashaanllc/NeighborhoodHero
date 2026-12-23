@@ -1,7 +1,7 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { services } from '@/lib/site'
-import { ServiceLink } from './service-link'
 
 const LEAD = 'yard-cleanup'
 const lead = services.find((s) => s.id === LEAD)!
@@ -20,8 +20,8 @@ export function Services() {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-        <ServiceLink
-          id={lead.id}
+        <Link
+          href={`/services/${lead.id}`}
           className="group relative flex min-h-96 flex-col justify-end overflow-hidden rounded-3xl bg-primary text-primary-foreground"
         >
           <Image
@@ -35,16 +35,16 @@ export function Services() {
             <h3 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">{lead.name}</h3>
             <span className="max-w-lg leading-relaxed text-primary-foreground/90">{lead.description}</span>
             <span className="mt-1 inline-flex items-center gap-2 font-bold underline-offset-4 group-hover:underline">
-              Get a free estimate
+              See what we take care of
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </span>
           </div>
-        </ServiceLink>
+        </Link>
 
         <ul className="grid gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8">
           {rest.map((service) => (
             <li key={service.id}>
-              <ServiceLink id={service.id} className="group flex items-center gap-4 sm:flex-col sm:items-stretch">
+              <Link href={`/services/${service.id}`} className="group flex items-center gap-4 sm:flex-col sm:items-stretch">
                 <span className="relative block size-24 shrink-0 overflow-hidden rounded-2xl bg-secondary sm:aspect-[3/2] sm:size-auto sm:w-full">
                   <Image
                     src={`/images/services/${service.id}.webp`}
@@ -65,9 +65,8 @@ export function Services() {
                     />
                   </div>
                   <span className="text-pretty leading-snug text-muted-foreground md:leading-relaxed">{service.description}</span>
-                  <span className="sr-only">Get a free estimate.</span>
                 </div>
-              </ServiceLink>
+              </Link>
             </li>
           ))}
         </ul>

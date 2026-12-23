@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Figtree } from 'next/font/google'
-import { site } from '@/lib/site'
+import { ogImage, site } from '@/lib/site'
 import './globals.css'
 
 const bricolage = Bricolage_Grotesque({
@@ -41,13 +41,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
-    images: [{ url: '/images/hero-yard.png', width: 1152, height: 864, alt: '3D illustration of a tidy Texas brick ranch house and yard' }],
+    images: [ogImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
-    images: ['/images/hero-yard.png'],
+    images: [ogImage.url],
   },
   formatDetection: { telephone: true },
   icons: {

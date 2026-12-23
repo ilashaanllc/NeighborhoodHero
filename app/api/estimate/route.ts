@@ -2,10 +2,21 @@ import { NextResponse } from 'next/server'
 import { EmailNotConfiguredError, sendEstimateEmail, type EstimatePhoto } from '@/lib/email'
 import { PHOTO_LIMITS, estimateSchema, fieldErrors } from '@/lib/estimate-schema'
 import { site } from '@/lib/site'
+import { clientIp, filledTooFast, isRateLimited, isSameOrigin, looksLikeSpam } from '@/lib/spam'
 
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 403 })
+  }
+  if (isRateLimited(clientIp(request))) {
+    return NextResponse.json(
+      { error: `Too many requests. Please wait a few minutes or call ${site.phoneDisplay}.` },
+      { status: 429 },
+    )
+  }
+
   let form: FormData
   try {
     form = await request.formData()
@@ -13,7 +24,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
   }
 
-  if (String(form.get('company') ?? '').length > 0) {
+  if (String(form.get('nh_leave_empty') ?? '').length > 0) {
     return NextResponse.json({ ok: true })
   }
 
@@ -28,6 +39,14 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json(
       { error: 'Please fix the highlighted fields.', fieldErrors: fieldErrors(parsed.error) },
+      { status: 422 },
+    )
+  }
+
+  // Real people see a message and can still get through; only the hidden field above fails silently.
+  if (filledTooFast(form.get('elapsed')) || looksLikeSpam(parsed.data.name, parsed.data.details)) {
+    return NextResponse.json(
+      { error: `We couldn't accept this request. Remove any links and try again, or call ${site.phoneDisplay}.` },
       { status: 422 },
     )
   }

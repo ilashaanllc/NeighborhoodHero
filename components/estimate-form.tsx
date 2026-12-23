@@ -1,11 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowRight, CheckCircle2, ImagePlus, Loader2, Phone, X } from 'lucide-react'
 import { PHOTO_LIMITS, estimateSchema, fieldErrors, type EstimateErrors } from '@/lib/estimate-schema'
-import { services, site } from '@/lib/site'
+import { services, site, type ServiceId } from '@/lib/site'
 import { cn } from '@/lib/utils'
-import { SELECT_SERVICE_EVENT } from './service-link'
 
 type Photo = { id: string; file: File; preview: string }
 type Status = { state: 'idle' | 'submitting' | 'success' } | { state: 'error'; message: string }
@@ -36,7 +36,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
   )
 }
 
-export function EstimateForm() {
+export function EstimateForm({ defaultService }: { defaultService?: ServiceId }) {
+  const openedAt = useRef(0)
   const formRef = useRef<HTMLFormElement>(null)
   const [errors, setErrors] = useState<EstimateErrors>({})
   const [attempted, setAttempted] = useState(false)
@@ -52,18 +53,7 @@ export function EstimateForm() {
   useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.preview)), [])
 
   useEffect(() => {
-    const onSelect = (e: Event) => {
-      const id = (e as CustomEvent<string>).detail
-      setStatus((s) => (s.state === 'success' ? { state: 'idle' } : s))
-      setStep(1)
-      requestAnimationFrame(() => {
-        const box = formRef.current?.querySelector<HTMLInputElement>(`input[name="services"][value="${id}"]`)
-        if (box) box.checked = true
-        setErrors((prev) => ({ ...prev, services: undefined }))
-      })
-    }
-    window.addEventListener(SELECT_SERVICE_EVENT, onSelect)
-    return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect)
+    openedAt.current = performance.now()
   }, [])
 
   function focusFirstError() {
@@ -193,7 +183,8 @@ export function EstimateForm() {
     body.set('address', fields.address)
     body.set('details', fields.details)
     fields.services.forEach((s) => body.append('services', s))
-    body.set('company', String(new FormData(form).get('company') ?? ''))
+    body.set('nh_leave_empty', String(new FormData(form).get('nh_leave_empty') ?? ''))
+    body.set('elapsed', String(Math.round(performance.now() - openedAt.current)))
     photos.forEach((p) => body.append('photos', p.file))
 
     try {
@@ -266,7 +257,7 @@ export function EstimateForm() {
           <div className="flex flex-wrap gap-2">
             {services.map((s) => (
               <label key={s.id} className="cursor-pointer">
-                <input type="checkbox" name="services" value={s.id} className="peer sr-only" />
+                <input type="checkbox" name="services" value={s.id} defaultChecked={s.id === defaultService} className="peer sr-only" />
                 <span className="flex min-h-11 items-center rounded-full border-2 border-input bg-card px-4 font-semibold text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">
                   {s.name}
                 </span>
@@ -348,7 +339,7 @@ export function EstimateForm() {
           disabled={processing}
           className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 font-bold text-primary-foreground disabled:opacity-60 md:hidden"
         >
-          Next: your contact details
+          Next: contact details
           <ArrowRight className="size-4" aria-hidden="true" />
         </button>
       </div>
@@ -412,8 +403,8 @@ export function EstimateForm() {
       </div>
 
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="nh_leave_empty">Leave this empty</label>
+        <input id="nh_leave_empty" name="nh_leave_empty" tabIndex={-1} autoComplete="off" />
       </div>
 
       {status.state === 'error' && (
@@ -439,6 +430,13 @@ export function EstimateForm() {
           Or call {site.phoneDisplay}
         </a>
       </div>
+      <p className={cn('text-sm text-muted-foreground md:block', step === 2 ? 'block' : 'hidden')}>
+        We use your details to prepare your estimate. See our{' '}
+        <Link href="/privacy" className="font-semibold text-primary underline underline-offset-4">
+          privacy page
+        </Link>
+        .
+      </p>
     </form>
   )
 }
