@@ -13,16 +13,14 @@ export function Owner() {
             <Image src={owner.photo} alt={owner.name} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
           </div>
         ) : (
-          <div className="overflow-hidden rounded-3xl bg-primary px-6 pt-8 md:px-8 md:pt-12">
-            <Image
-              src="/images/hero-mascot.webp"
-              alt="The Neighborhood Hero: a caped man with one hand on a lawn mower"
-              width={846}
-              height={650}
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className="mx-auto w-full max-w-md"
-            />
-          </div>
+          <Image
+            src="/images/logo-nhh.webp"
+            alt="Neighborhood Hero logo: a caped man with one hand on a lawn mower, above the letters NHH"
+            width={924}
+            height={923}
+            sizes="(min-width: 768px) 40vw, 80vw"
+            className="mx-auto w-full max-w-72 md:max-w-md"
+          />
         )}
         <div className="flex flex-col items-start gap-5">
           <h2 id="owner-title" className="text-balance font-heading text-4xl font-extrabold tracking-tight text-primary md:text-6xl">
