@@ -32,6 +32,8 @@ export function Hero() {
 
   const isStatic = !sceneForced && (capability === 'static' || mode === 'static')
   const showScene = mode === 'load' || sceneForced
+  // Only devices that never run the 3D start on the finished yard; otherwise the picture follows the scroll.
+  const posterClean = isStatic && (capability === 'static' || stage >= 2)
 
   return (
     <section
@@ -85,14 +87,14 @@ export function Hero() {
               Call {site.phoneDisplay}
             </a>
           </div>
-          <CleanupChecklist stage={isStatic ? 3 : stage} />
+          <CleanupChecklist stage={capability === 'static' && isStatic ? 3 : stage} />
         </div>
 
         <div className="relative min-h-0 flex-1 md:h-full">
           {/* Leaves room for the hint on phones so it never covers the island. */}
           <div className="absolute inset-x-0 bottom-12 top-0 md:bottom-0">
             <Image
-              src={isStatic ? '/images/yard-clean.webp' : '/images/yard-messy.webp'}
+              src={posterClean ? '/images/yard-clean.webp' : '/images/yard-messy.webp'}
               alt="3D illustration of a red brick ranch house with a live oak, a driveway and a front lawn"
               fill
               priority

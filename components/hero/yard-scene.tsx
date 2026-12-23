@@ -1,6 +1,6 @@
 'use client'
 
-import { useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import type { MotionValue } from 'framer-motion'
@@ -9,6 +9,9 @@ import * as THREE from 'three'
 type ProgressRef = MutableRefObject<number>
 type DragState = { target: number; current: number; dragging: boolean; lastX: number }
 type Vec3 = [number, number, number]
+
+/** Longest step one frame may advance, so a paused tab or a slow frame never makes the scene jump. */
+const MAX_STEP = 0.05
 
 const LEAF_COLORS = ['#B5652F', '#8E5A2E', '#C98A3A', '#7A4A26']
 const PILE = { x: 2.75, z: 2.0 }
@@ -622,7 +625,7 @@ function GroundLeaves({ progress }: { progress: ProgressRef }) {
   )
 }
 
-function FallingLeaves({ progress }: { progress: ProgressRef }) {
+function FallingLeaves({ progress, time: timeRef }: { progress: ProgressRef; time: MutableRefObject<number> }) {
   const mesh = useRef<THREE.InstancedMesh>(null)
   const leaves = useMemo(() => {
     const rand = seeded(23)
@@ -644,9 +647,9 @@ function FallingLeaves({ progress }: { progress: ProgressRef }) {
     if (m.instanceColor) m.instanceColor.needsUpdate = true
   }, [leaves])
 
-  useFrame(({ clock }) => {
+  useFrame(() => {
     if (!mesh.current) return
-    const time = clock.elapsedTime
+    const time = timeRef.current
     const visible = Math.ceil(FALLING_LEAVES * (1 - 0.8 * ease(range(progress.current, 0.06, 0.36))))
     const span = 6.4
     leaves.forEach((d, i) => {
@@ -744,9 +747,24 @@ function Junk({ progress }: { progress: ProgressRef }) {
   )
 }
 
-function Yard({ progress, drag }: { progress: MotionValue<number>; drag: MutableRefObject<DragState> }) {
+function Yard({
+  progress,
+  drag,
+  active,
+}: {
+  progress: MotionValue<number>
+  drag: MutableRefObject<DragState>
+  active: boolean
+}) {
   const root = useRef<THREE.Group>(null)
   const smoothed = useRef(progress.get())
+  // The scene keeps its own time: the renderer's clock restarts at zero whenever the hero leaves the screen.
+  const time = useRef(0)
+
+  // Coming back on screen, start from where the page is instead of replaying the clean-up.
+  useLayoutEffect(() => {
+    if (active) smoothed.current = progress.get()
+  }, [active, progress])
 
   useLayoutEffect(() => {
     root.current?.traverse((object) => {
@@ -757,13 +775,15 @@ function Yard({ progress, drag }: { progress: MotionValue<number>; drag: Mutable
     })
   }, [])
 
-  useFrame(({ clock }, delta) => {
+  useFrame((_, delta) => {
+    const step = Math.min(delta, MAX_STEP)
+    time.current += step
     const d = drag.current
-    d.current += (d.target - d.current) * Math.min(1, delta * 6)
+    d.current += (d.target - d.current) * Math.min(1, step * 6)
     if (root.current) {
       // Sway gently instead of spinning, so the front of the house stays in view.
-      root.current.rotation.y = d.current + Math.sin(clock.elapsedTime * 0.25) * 0.22
-      root.current.position.y = -0.55 + Math.sin(clock.elapsedTime * 0.8) * 0.06
+      root.current.rotation.y = d.current + Math.sin(time.current * 0.25) * 0.22
+      root.current.position.y = -0.55 + Math.sin(time.current * 0.8) * 0.06
     }
   })
 
@@ -777,7 +797,7 @@ function Yard({ progress, drag }: { progress: MotionValue<number>; drag: Mutable
         <GrassTufts progress={smoothed} />
         <GroundLeaves progress={smoothed} />
         <Junk progress={smoothed} />
-        <FallingLeaves progress={smoothed} />
+        <FallingLeaves progress={smoothed} time={time} />
       </group>
     </>
   )
@@ -798,6 +818,24 @@ function FitCamera() {
     camera.lookAt(0, 0.1, 0)
     camera.updateProjectionMatrix()
   }, [camera, size])
+
+  return null
+}
+
+/** If the browser drops the 3D context, show the picture instead of an empty space. */
+function ContextGuard({ onLost }: { onLost: () => void }) {
+  const canvas = useThree((state) => state.gl.domElement)
+  const callback = useRef(onLost)
+
+  useEffect(() => {
+    callback.current = onLost
+  }, [onLost])
+
+  useEffect(() => {
+    const handle = () => callback.current()
+    canvas.addEventListener('webglcontextlost', handle)
+    return () => canvas.removeEventListener('webglcontextlost', handle)
+  }, [canvas])
 
   return null
 }
@@ -823,6 +861,7 @@ export default function YardScene({ progress, active, onReady, onFallback }: Yar
       }}
       onPointerMove={(e) => {
         const d = drag.current
+        if (e.buttons === 0) d.dragging = false
         if (!d.dragging) return
         d.target += (e.clientX - d.lastX) * 0.012
         d.lastX = e.clientX
@@ -831,6 +870,9 @@ export default function YardScene({ progress, active, onReady, onFallback }: Yar
         drag.current.dragging = false
       }}
       onPointerCancel={() => {
+        drag.current.dragging = false
+      }}
+      onLostPointerCapture={() => {
         drag.current.dragging = false
       }}
     >
@@ -844,12 +886,9 @@ export default function YardScene({ progress, active, onReady, onFallback }: Yar
         aria-hidden="true"
       >
         <FitCamera />
-        <PerformanceMonitor
-          flipflops={3}
-          onDecline={() => setDpr(1)}
-          onIncline={() => setDpr(1.5)}
-          onFallback={onFallback}
-        />
+        <ContextGuard onLost={onFallback} />
+        {/* Slow devices get a lower resolution once. Never swap the scene out while someone is looking at it. */}
+        <PerformanceMonitor onDecline={() => setDpr(1)} />
         <hemisphereLight args={['#FFF3DC', '#4A5A35', 1.1]} />
         <directionalLight
           position={[6, 10, 4]}
@@ -866,7 +905,7 @@ export default function YardScene({ progress, active, onReady, onFallback }: Yar
           shadow-camera-near={1}
           shadow-camera-far={25}
         />
-        <Yard progress={progress} drag={drag} />
+        <Yard progress={progress} drag={drag} active={active} />
       </Canvas>
     </div>
   )
