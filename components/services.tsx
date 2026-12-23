@@ -1,104 +1,77 @@
-'use client'
+import Image from 'next/image'
+import { ArrowRight } from 'lucide-react'
+import { services } from '@/lib/site'
+import { ServiceLink } from './service-link'
 
-import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import { ArrowRight, Leaf, Shovel, Sprout, TreeDeciduous, Truck, type LucideIcon } from 'lucide-react'
-import type { PointerEvent } from 'react'
-import { services, type ServiceId } from '@/lib/site'
-import { cn } from '@/lib/utils'
-import { Reveal } from './motion'
-
-const icons: Record<ServiceId, LucideIcon> = {
-  'lawn-care': Sprout,
-  'tree-trimming': TreeDeciduous,
-  'leaf-cleanup': Leaf,
-  'junk-removal': Truck,
-  'yard-cleanup': Shovel,
-}
-
-const spans = ['lg:col-span-2', 'lg:col-span-2', 'lg:col-span-2', 'lg:col-span-3', 'lg:col-span-3']
-
-function TiltCard({ id, name, description }: { id: ServiceId; name: string; description: string }) {
-  const reduceMotion = useReducedMotion()
-  const x = useMotionValue(0.5)
-  const y = useMotionValue(0.5)
-  const springConfig = { stiffness: 220, damping: 20 }
-  const rotateX = useSpring(useTransform(y, [0, 1], [9, -9]), springConfig)
-  const rotateY = useSpring(useTransform(x, [0, 1], [-11, 11]), springConfig)
-  const glareX = useTransform(x, [0, 1], ['0%', '100%'])
-  const glareY = useTransform(y, [0, 1], ['0%', '100%'])
-  const Icon = icons[id]
-
-  function handleMove(e: PointerEvent<HTMLDivElement>) {
-    if (reduceMotion || e.pointerType !== 'mouse') return
-    const rect = e.currentTarget.getBoundingClientRect()
-    x.set((e.clientX - rect.left) / rect.width)
-    y.set((e.clientY - rect.top) / rect.height)
-  }
-
-  function reset() {
-    x.set(0.5)
-    y.set(0.5)
-  }
-
-  return (
-    <div className="h-full [perspective:900px]" onPointerMove={handleMove} onPointerLeave={reset}>
-      <m.article
-        style={reduceMotion ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-xl md:p-8"
-      >
-        <m.span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background: 'radial-gradient(circle at var(--gx) var(--gy), rgb(232 119 46 / 0.14), transparent 55%)',
-            ['--gx' as string]: glareX,
-            ['--gy' as string]: glareY,
-          }}
-        />
-        <span
-          className="flex size-14 items-center justify-center rounded-2xl bg-primary text-accent [transform:translateZ(40px)]"
-          aria-hidden="true"
-        >
-          <Icon className="size-7" strokeWidth={2.2} />
-        </span>
-        <h3 className="font-heading text-2xl font-extrabold tracking-tight text-primary [transform:translateZ(30px)]">
-          {name}
-        </h3>
-        <p className="leading-relaxed text-muted-foreground [transform:translateZ(20px)]">{description}</p>
-        <a
-          href="#estimate"
-          className="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-bold text-primary underline-offset-4 hover:underline [transform:translateZ(25px)]"
-        >
-          Get a free estimate
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          <span className="sr-only">for {name.toLowerCase()}</span>
-        </a>
-      </m.article>
-    </div>
-  )
-}
+const LEAD = 'yard-cleanup'
+const lead = services.find((s) => s.id === LEAD)!
+const rest = services.filter((s) => s.id !== LEAD)
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="px-5 py-20 md:px-12 md:py-28 lg:px-20">
-      <Reveal className="mb-12 flex max-w-2xl flex-col gap-4">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary">What we handle</p>
+    <section id="services" aria-labelledby="services-title" className="scroll-mt-16 px-5 py-16 md:px-12 md:py-28 lg:px-20">
+      <div className="mb-8 flex max-w-2xl flex-col gap-4 md:mb-12">
         <h2 id="services-title" className="text-balance font-heading text-4xl font-extrabold tracking-tight text-primary md:text-6xl">
           One crew for the whole yard
         </h2>
         <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
-          From weekly mowing to the overgrown corner nobody wants to deal with.
+          From weekly mowing to the overgrown corner nobody wants to deal with, for homes and businesses.
         </p>
-      </Reveal>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
-        {services.map((service, i) => (
-          <li key={service.id} className={cn(spans[i], i === 4 && 'sm:col-span-2 lg:col-span-3')}>
-            <Reveal delay={i * 0.06} className="h-full">
-              <TiltCard {...service} />
-            </Reveal>
-          </li>
-        ))}
-      </ul>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
+        <ServiceLink
+          id={lead.id}
+          className="group relative flex min-h-96 flex-col justify-end overflow-hidden rounded-3xl bg-primary text-primary-foreground"
+        >
+          <Image
+            src={`/images/services/${lead.id}.webp`}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+          <div className="relative flex flex-col gap-2 bg-primary p-6 md:p-8">
+            <h3 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">{lead.name}</h3>
+            <span className="max-w-lg leading-relaxed text-primary-foreground/90">{lead.description}</span>
+            <span className="mt-1 inline-flex items-center gap-2 font-bold underline-offset-4 group-hover:underline">
+              Get a free estimate
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </span>
+          </div>
+        </ServiceLink>
+
+        <ul className="grid gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8">
+          {rest.map((service) => (
+            <li key={service.id}>
+              <ServiceLink id={service.id} className="group flex items-center gap-4 sm:flex-col sm:items-stretch">
+                <span className="relative block size-24 shrink-0 overflow-hidden rounded-2xl bg-secondary sm:aspect-[3/2] sm:size-auto sm:w-full">
+                  <Image
+                    src={`/images/services/${service.id}.webp`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 96px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                  />
+                </span>
+                <div className="flex flex-1 flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-heading text-xl font-extrabold tracking-tight text-primary underline-offset-4 group-hover:underline md:text-2xl">
+                      {service.name}
+                    </h3>
+                    <ArrowRight
+                      className="size-5 shrink-0 text-primary transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <span className="text-pretty leading-snug text-muted-foreground md:leading-relaxed">{service.description}</span>
+                  <span className="sr-only">Get a free estimate.</span>
+                </div>
+              </ServiceLink>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

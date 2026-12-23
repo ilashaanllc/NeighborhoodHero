@@ -1,7 +1,7 @@
 'use client'
 
 import { useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import type { MotionValue } from 'framer-motion'
 import * as THREE from 'three'
@@ -18,13 +18,14 @@ const WALK_TO = { x: 0.85, z: 1.5 }
 const GROUND_LEAVES = 90
 const FALLING_LEAVES = 36
 const GRASS_TUFTS = 70
+const FIT_FOV = 41
 
 const COLORS = {
   trim: '#F1EDE4',
   stone: '#D6C9AE',
   concrete: '#C9C3B7',
   glass: '#2C424D',
-  shutter: '#14452F',
+  shutter: '#194C29',
   door: '#E8772E',
   garageDoor: '#ECE8DF',
   foliage: ['#3E5E2D', '#4B6B35', '#37562A', '#44652F'],
@@ -758,10 +759,10 @@ function Yard({ progress, drag }: { progress: MotionValue<number>; drag: Mutable
 
   useFrame(({ clock }, delta) => {
     const d = drag.current
-    if (!d.dragging) d.target += delta * 0.06
     d.current += (d.target - d.current) * Math.min(1, delta * 6)
     if (root.current) {
-      root.current.rotation.y = d.current
+      // Sway gently instead of spinning, so the front of the house stays in view.
+      root.current.rotation.y = d.current + Math.sin(clock.elapsedTime * 0.25) * 0.22
       root.current.position.y = -0.55 + Math.sin(clock.elapsedTime * 0.8) * 0.06
     }
   })
@@ -782,6 +783,25 @@ function Yard({ progress, drag }: { progress: MotionValue<number>; drag: Mutable
   )
 }
 
+/**
+ * Frames the island inside the largest centred square, whatever the canvas shape,
+ * so it is never cropped. The static posters use the same square framing.
+ */
+function FitCamera() {
+  const camera = useThree((state) => state.camera)
+  const size = useThree((state) => state.size)
+
+  useLayoutEffect(() => {
+    if (!(camera instanceof THREE.PerspectiveCamera)) return
+    const half = Math.tan(THREE.MathUtils.degToRad(FIT_FOV / 2)) * Math.max(1, size.height / size.width)
+    camera.fov = THREE.MathUtils.radToDeg(Math.atan(half) * 2)
+    camera.lookAt(0, 0.1, 0)
+    camera.updateProjectionMatrix()
+  }, [camera, size])
+
+  return null
+}
+
 type YardSceneProps = {
   progress: MotionValue<number>
   active: boolean
@@ -790,7 +810,7 @@ type YardSceneProps = {
 }
 
 export default function YardScene({ progress, active, onReady, onFallback }: YardSceneProps) {
-  const drag = useRef<DragState>({ target: -0.55, current: -0.55, dragging: false, lastX: 0 })
+  const drag = useRef<DragState>({ target: 0.12, current: 0.12, dragging: false, lastX: 0 })
   const [dpr, setDpr] = useState(1.5)
 
   return (
@@ -818,11 +838,12 @@ export default function YardScene({ progress, active, onReady, onFallback }: Yar
         shadows
         frameloop={active ? 'always' : 'never'}
         dpr={[1, dpr]}
-        camera={{ position: [8.5, 6.5, 9.5], fov: 34 }}
+        camera={{ position: [8.5, 6.5, 9.5], fov: FIT_FOV }}
         gl={{ antialias: true, powerPreference: 'low-power', alpha: true }}
         onCreated={() => requestAnimationFrame(onReady)}
         aria-hidden="true"
       >
+        <FitCamera />
         <PerformanceMonitor
           flipflops={3}
           onDecline={() => setDpr(1)}

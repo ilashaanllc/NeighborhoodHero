@@ -1,4 +1,3 @@
-import { Reveal } from './motion'
 
 const steps = [
   {
@@ -17,17 +16,16 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="bg-primary px-5 py-20 text-primary-foreground md:px-12 md:py-28 lg:px-20">
-      <Reveal className="mb-14 flex max-w-2xl flex-col gap-4">
-        <p className="text-sm font-semibold uppercase tracking-widest text-accent">How it works</p>
+    <section id="process" aria-labelledby="process-title" className="scroll-mt-16 bg-primary px-5 py-16 text-primary-foreground md:px-12 md:py-28 lg:px-20">
+      <div className="mb-10 flex max-w-2xl md:mb-14 flex-col gap-4">
         <h2 id="process-title" className="text-balance font-heading text-4xl font-extrabold tracking-tight md:text-6xl">
           Three steps to a yard you&apos;re proud of
         </h2>
-      </Reveal>
+      </div>
       <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
         {steps.map((step, i) => (
           <li key={step.title}>
-            <Reveal delay={i * 0.1} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4">
               <div className="flex items-center gap-4">
                 <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent font-heading text-2xl font-extrabold text-accent-foreground">
                   {i + 1}
@@ -38,7 +36,7 @@ export function Process() {
               </div>
               <h3 className="font-heading text-2xl font-extrabold tracking-tight">{step.title}</h3>
               <p className="max-w-sm leading-relaxed text-primary-foreground/85">{step.body}</p>
-            </Reveal>
+            </div>
           </li>
         ))}
       </ol>
