@@ -119,6 +119,28 @@ export const servicePages: Record<ServiceId, ServicePage> = {
       },
     ],
   },
+  'fence-painting': {
+    heading: 'Fence painting and staining that brings the wood back',
+    intro: 'Peeling paint or gray, weathered boards make the whole yard look tired. Give the fence a fresh coat and the rest follows.',
+    metaDescription:
+      'Fence painting and staining for homes and businesses. Faded, peeling or weathered wood made to look new. Text a photo for a free estimate.',
+    included: ['Faded or peeling fences repainted', 'Weathered wood stained', 'A new color, or a natural wood tone'],
+    photoTips: [
+      'The full length of the fence, in more than one photo if needed',
+      'A close-up of the worst boards',
+      'The color you have in mind, if you already know it',
+    ],
+    faqs: [
+      {
+        q: 'Should I paint or stain my fence?',
+        a: 'Paint gives a solid color and hides the grain. Stain keeps the look of the wood. Send a photo and tell us which one you prefer.',
+      },
+      {
+        q: 'Can I change the color?',
+        a: 'Yes. The fence in the photo above went from red to dark blue.',
+      },
+    ],
+  },
 }
 
 export const sharedFaqs = [

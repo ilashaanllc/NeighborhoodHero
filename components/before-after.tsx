@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useState } from 'react'
 import { ChevronsLeftRight, ImageIcon } from 'lucide-react'
 import { work } from '@/lib/site'
@@ -69,17 +70,19 @@ export function BeforeAfter({
       <ul className="mb-14 grid gap-8 md:mb-20 md:grid-cols-2">
         {work.map((job) => (
           <li key={job.src}>
-            <figure>
-              <Image
-                src={job.src}
-                alt={job.alt}
-                width={1246}
-                height={832}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="aspect-[3/2] w-full rounded-lg object-cover"
-              />
-              <figcaption className="mt-3 font-heading text-xl font-extrabold tracking-tight text-primary">{job.caption}</figcaption>
-            </figure>
+            <Link href="/services/fence-painting" className="group block">
+              <figure>
+                <Image
+                  src={job.src}
+                  alt={job.alt}
+                  width={1246}
+                  height={832}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="aspect-[3/2] w-full rounded-lg object-cover"
+                />
+                <figcaption className="mt-3 font-heading text-xl font-extrabold tracking-tight text-primary underline-offset-4 group-hover:underline">{job.caption}</figcaption>
+              </figure>
+            </Link>
           </li>
         ))}
       </ul>

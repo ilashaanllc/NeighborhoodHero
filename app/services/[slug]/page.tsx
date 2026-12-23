@@ -168,7 +168,7 @@ export default async function ServicePage({ params }: Props) {
             <h2 id="other-title" className="mb-4 font-heading text-2xl font-extrabold tracking-tight text-primary">
               We can also help with
             </h2>
-            <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-5">
               {others.map((s) => (
                 <li key={s.id}>
                   <Link

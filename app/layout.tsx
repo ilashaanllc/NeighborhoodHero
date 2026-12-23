@@ -31,6 +31,8 @@ export const metadata: Metadata = {
     'leaf cleanup',
     'junk removal',
     'yard cleanup',
+    'fence painting',
+    'fence staining',
     'free estimate',
     'Neighborhood Hero',
   ],

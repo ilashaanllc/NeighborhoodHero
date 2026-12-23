@@ -3,7 +3,7 @@ export const site = {
   shortName: 'Neighborhood Hero',
   tagline: 'Your Yard, Rescued',
   description:
-    'Neighborhood Hero LLC handles lawn care, tree trimming, leaf cleanup, junk removal and full yard cleanups. Request a free estimate or call 972-603-6284.',
+    'Neighborhood Hero LLC handles lawn care, tree trimming, leaf cleanup, junk removal, fence painting and full yard cleanups. Request a free estimate or call 972-603-6284.',
   phoneDisplay: '972-603-6284',
   phoneHref: 'tel:+19726036284',
   phoneE164: '+1-972-603-6284',
@@ -75,6 +75,11 @@ export const services = [
     id: 'yard-cleanup',
     name: 'Yard Cleanup',
     description: 'A full reset for neglected yards: weeds, brush, debris and everything between.',
+  },
+  {
+    id: 'fence-painting',
+    name: 'Fence Painting',
+    description: 'Faded, peeling or weathered fences painted or stained to look new again.',
   },
 ] as const
 

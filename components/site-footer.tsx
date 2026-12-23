@@ -14,7 +14,7 @@ export function SiteFooter({ estimateHref = '#estimate' }: Props) {
             <Logo />
           </span>
           <p className="max-w-xs leading-relaxed text-background/75">
-            Lawn care, tree trimming, leaf cleanup, junk removal and yard cleanups.
+            Lawn care, tree trimming, leaf cleanup, junk removal, fence painting and yard cleanups.
           </p>
         </div>
         <nav aria-label="Services">
