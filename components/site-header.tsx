@@ -40,9 +40,9 @@ export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: stri
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 flex h-16 items-center justify-between bg-hero px-5 text-hero-foreground md:px-12 lg:px-20"
+      className="[--ring:var(--accent)] sticky top-0 z-40 flex h-16 items-center justify-between bg-primary px-5 text-primary-foreground md:px-12 lg:px-20"
     >
-      <a href="/" className="text-hero-foreground" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
+      <a href="/" className="text-primary-foreground" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
         <Logo />
       </a>
       <nav aria-label="Main" className="hidden lg:block">
@@ -71,7 +71,7 @@ export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: stri
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
-          className="-mr-2 flex size-11 items-center justify-center rounded-button hover:bg-hero-foreground/10 lg:hidden"
+          className="-mr-2 flex size-11 items-center justify-center rounded-button hover:bg-primary-foreground/10 lg:hidden"
         >
           {open ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
         </button>
@@ -80,7 +80,7 @@ export function SiteHeader({ estimateHref = '#estimate' }: { estimateHref?: stri
         id="mobile-menu"
         aria-label="Mobile"
         className={cn(
-          'absolute inset-x-0 top-full bg-hero px-5 pb-4 pt-2 shadow-lg md:px-12 lg:hidden',
+          'absolute inset-x-0 top-full bg-primary px-5 pb-4 pt-2 shadow-lg md:px-12 lg:hidden',
           !open && 'hidden',
         )}
       >

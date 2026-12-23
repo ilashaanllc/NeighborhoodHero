@@ -13,14 +13,14 @@ export function CleanupChecklist({ stage }: { stage: number }) {
             key={label}
             className={cn(
               'flex items-center gap-1 text-[0.8125rem] font-semibold transition-colors duration-300 md:gap-1.5 md:text-base',
-              done ? 'text-hero-foreground' : 'text-hero-muted',
+              done ? 'text-primary-foreground' : 'text-primary-muted',
             )}
           >
             <span
               aria-hidden="true"
               className={cn(
                 'flex size-4 items-center justify-center rounded-full md:size-5 border transition-colors',
-                done ? 'border-action bg-action text-action-foreground' : 'border-hero-muted',
+                done ? 'border-accent bg-accent text-accent-foreground' : 'border-primary-muted',
               )}
             >
               {done && <Check className="size-3" strokeWidth={3} />}

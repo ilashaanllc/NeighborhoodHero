@@ -40,7 +40,7 @@ export function Hero() {
       ref={sectionRef}
       id="top"
       aria-labelledby="hero-title"
-      className={cn('relative bg-hero text-hero-foreground', capability === 'static' ? 'h-auto' : 'h-[210svh]')}
+      className={cn('relative [--ring:var(--accent)] bg-primary text-primary-foreground', capability === 'static' ? 'h-auto' : 'h-[210svh]')}
     >
       <div
         className={cn(
@@ -67,20 +67,20 @@ export function Hero() {
               </li>
             ))}
           </ul>
-          <p className="max-w-md text-pretty text-base leading-relaxed text-hero-muted md:text-lg">
+          <p className="max-w-md text-pretty text-base leading-relaxed text-primary-muted md:text-lg">
             Leaves, overgrowth, old junk &mdash; Neighborhood Hero clears it all and leaves your yard looking cared
             for.
           </p>
           <div className="hidden gap-3 md:flex md:flex-wrap">
             <a
               href="#estimate"
-              className="inline-flex min-h-14 items-center justify-center rounded-button bg-action px-8 text-lg font-bold text-action-foreground transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-foreground"
+              className="inline-flex min-h-14 items-center justify-center rounded-button bg-accent px-8 text-lg font-bold text-accent-foreground transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
             >
               Free Estimate
             </a>
             <a
               href={site.phoneHref}
-              className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-button px-6 text-lg font-bold tabular-nums ring-2 ring-inset ring-hero-foreground/35 transition-shadow hover:ring-hero-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-foreground"
+              className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-button px-6 text-lg font-bold tabular-nums ring-2 ring-inset ring-primary-foreground/35 transition-shadow hover:ring-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
             >
               <Phone className="size-4" aria-hidden="true" />
               Call {site.phoneDisplay}
@@ -128,7 +128,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => setSceneForced(true)}
-              className="absolute bottom-2 left-1/2 z-20 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-button px-4 text-sm font-semibold ring-2 ring-inset ring-hero-foreground/35 transition-shadow hover:ring-hero-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-foreground"
+              className="absolute bottom-2 left-1/2 z-20 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-button px-4 text-sm font-semibold ring-2 ring-inset ring-primary-foreground/35 transition-shadow hover:ring-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
             >
               <Hand className="size-4" aria-hidden="true" />
               Enable 3D rotation

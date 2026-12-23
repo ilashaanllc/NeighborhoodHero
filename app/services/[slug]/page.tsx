@@ -70,7 +70,7 @@ export default async function ServicePage({ params }: Props) {
       />
       <SiteHeader />
       <main>
-        <section aria-labelledby="service-title" className="bg-primary text-primary-foreground lg:grid lg:grid-cols-2">
+        <section aria-labelledby="service-title" className="[--ring:var(--accent)] bg-primary text-primary-foreground lg:grid lg:grid-cols-2">
           <div className="flex flex-col items-start justify-center gap-5 px-5 pb-10 pt-4 md:px-12 md:py-16 lg:min-h-[34rem] lg:px-20">
             <Link
               href="/#services"
@@ -86,13 +86,13 @@ export default async function ServicePage({ params }: Props) {
             <div className="hidden gap-3 md:flex md:flex-wrap">
               <a
                 href="#estimate"
-                className="inline-flex min-h-12 items-center rounded-full bg-accent px-7 font-bold text-accent-foreground transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center rounded-button bg-accent px-7 font-bold text-accent-foreground transition-[filter] hover:brightness-95"
               >
                 Get a free estimate
               </a>
               <a
                 href={site.phoneHref}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-primary-foreground px-7 font-bold tabular-nums transition-colors hover:bg-primary-foreground hover:text-primary"
+                className="inline-flex min-h-12 items-center gap-2 rounded-button border-2 border-primary-foreground px-7 font-bold tabular-nums transition-colors hover:bg-primary-foreground hover:text-primary"
               >
                 <Phone className="size-4" aria-hidden="true" />
                 {site.phoneDisplay}
@@ -135,7 +135,7 @@ export default async function ServicePage({ params }: Props) {
             </ul>
             <a
               href={site.smsHref}
-              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
+              className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-button bg-primary px-7 font-bold text-primary-foreground transition-[filter] hover:brightness-95"
             >
               Text us your photos
             </a>

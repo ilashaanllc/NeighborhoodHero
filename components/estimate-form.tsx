@@ -224,7 +224,7 @@ export function EstimateForm({ defaultService }: { defaultService?: ServiceId })
         <button
           type="button"
           onClick={() => setStatus({ state: 'idle' })}
-          className="min-h-11 rounded-full border-2 border-primary px-5 font-bold text-primary hover:bg-primary hover:text-primary-foreground"
+          className="min-h-11 rounded-button border-2 border-primary px-5 font-bold text-primary hover:bg-primary hover:text-primary-foreground"
         >
           Send another request
         </button>
@@ -258,7 +258,7 @@ export function EstimateForm({ defaultService }: { defaultService?: ServiceId })
             {estimateOptions.map((s) => (
               <label key={s.id} className="cursor-pointer">
                 <input type="checkbox" name="services" value={s.id} defaultChecked={s.id === defaultService} className="peer sr-only" />
-                <span className="flex min-h-11 items-center rounded-full border-2 border-input bg-card px-4 font-semibold text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">
+                <span className="flex min-h-11 items-center rounded-button border-2 border-input bg-card px-4 font-semibold text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">
                   {s.name}
                 </span>
               </label>
@@ -337,7 +337,7 @@ export function EstimateForm({ defaultService }: { defaultService?: ServiceId })
           type="button"
           onClick={goToContact}
           disabled={processing}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 font-bold text-primary-foreground disabled:opacity-60 md:hidden"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-button bg-primary px-8 font-bold text-primary-foreground disabled:opacity-60 md:hidden"
         >
           Next: contact details
           <ArrowRight className="size-4" aria-hidden="true" />
@@ -417,7 +417,7 @@ export function EstimateForm({ defaultService }: { defaultService?: ServiceId })
         <button
           type="submit"
           disabled={submitting || processing}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-8 text-base font-bold text-accent-foreground transition-transform hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-button bg-accent px-8 text-base font-bold text-accent-foreground transition-[filter] hover:brightness-95 disabled:opacity-60"
         >
           {submitting && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
           {submitting ? 'Sending…' : 'Request my free estimate'}
