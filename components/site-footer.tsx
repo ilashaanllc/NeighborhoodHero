@@ -1,8 +1,11 @@
+import Link from 'next/link'
 import { Camera, ClipboardList, Phone } from 'lucide-react'
 import { services, site } from '@/lib/site'
 import { Logo } from './logo'
 
-export function SiteFooter() {
+type Props = { estimateHref?: string }
+
+export function SiteFooter({ estimateHref = '#estimate' }: Props) {
   return (
     <footer className="bg-foreground px-5 pb-28 pt-16 text-background md:px-12 md:pb-12 lg:px-20">
       <div className="grid gap-10 md:grid-cols-3">
@@ -11,7 +14,7 @@ export function SiteFooter() {
             <Logo />
           </span>
           <p className="max-w-xs leading-relaxed text-background/75">
-            Lawn care, tree trimming, leaf cleanup, junk removal and yard cleanups.
+            Lawn care, tree trimming, leaf cleanup, junk removal, fence painting and yard cleanups.
           </p>
         </div>
         <nav aria-label="Services">
@@ -19,9 +22,9 @@ export function SiteFooter() {
           <ul className="flex flex-col gap-2 text-background/75">
             {services.map((s) => (
               <li key={s.id}>
-                <a href="#services" className="hover:text-background hover:underline">
+                <Link href={`/services/${s.id}`} className="hover:text-background hover:underline">
                   {s.name}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -35,21 +38,26 @@ export function SiteFooter() {
             <Phone className="size-4" aria-hidden="true" />
             {site.phoneDisplay}
           </a>
-          <a href="#estimate" className="font-semibold text-background underline underline-offset-4">
+          <a href={estimateHref} className="font-semibold text-background underline underline-offset-4">
             Request a free estimate
           </a>
         </div>
       </div>
-      <p className="mt-12 border-t border-background/15 pt-6 text-sm text-background/75">
-        &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
-      </p>
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-background/15 pt-6 text-sm text-background/75">
+        <p>
+          &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+        </p>
+        <Link href="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-background">
+          Privacy
+        </Link>
+      </div>
     </footer>
   )
 }
 
 const barItem = 'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-sm font-bold'
 
-export function MobileActionBar() {
+export function MobileActionBar({ estimateHref = '#estimate' }: Props) {
   return (
     <nav
       aria-label="Contact"
@@ -63,7 +71,7 @@ export function MobileActionBar() {
         <Camera className="size-5" aria-hidden="true" />
         Text a photo
       </a>
-      <a href="#estimate" className={`${barItem} bg-accent text-accent-foreground`}>
+      <a href={estimateHref} className={`${barItem} bg-accent text-accent-foreground`}>
         <ClipboardList className="size-5" aria-hidden="true" />
         Estimate
       </a>

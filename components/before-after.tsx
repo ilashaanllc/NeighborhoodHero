@@ -1,8 +1,10 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useState } from 'react'
 import { ChevronsLeftRight, ImageIcon } from 'lucide-react'
+import { work } from '@/lib/site'
 
 type Slot = { src?: string; alt: string }
 
@@ -61,6 +63,33 @@ export function BeforeAfter({
           See the difference
         </h2>
         <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
+          Faded, weathered or overgrown: it doesn&apos;t have to stay that way.
+        </p>
+      </div>
+
+      <ul className="mb-14 grid gap-8 md:mb-20 md:grid-cols-2">
+        {work.map((job) => (
+          <li key={job.src}>
+            <Link href="/services/fence-painting" className="group block">
+              <figure>
+                <Image
+                  src={job.src}
+                  alt={job.alt}
+                  width={1246}
+                  height={832}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="aspect-[3/2] w-full rounded-lg object-cover"
+                />
+                <figcaption className="mt-3 font-heading text-xl font-extrabold tracking-tight text-primary underline-offset-4 group-hover:underline">{job.caption}</figcaption>
+              </figure>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mb-6 flex max-w-2xl flex-col gap-2">
+        <h3 className="font-heading text-2xl font-extrabold tracking-tight text-primary md:text-3xl">Now picture your yard</h3>
+        <p className="text-pretty leading-relaxed text-muted-foreground">
           Drag the handle to compare.
           {example ? ' Example images, not a specific customer project.' : null}
         </p>

@@ -1,7 +1,8 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { services } from '@/lib/site'
-import { ServiceLink } from './service-link'
+import { cn } from '@/lib/utils'
 
 const LEAD = 'yard-cleanup'
 const lead = services.find((s) => s.id === LEAD)!
@@ -19,59 +20,60 @@ export function Services() {
         </p>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
-        <ServiceLink
-          id={lead.id}
-          className="group relative flex min-h-96 flex-col justify-end overflow-hidden rounded-3xl bg-primary text-primary-foreground"
-        >
-          <Image
-            src={`/images/services/${lead.id}.webp`}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-          />
-          <div className="relative flex flex-col gap-2 bg-primary p-6 md:p-8">
-            <h3 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">{lead.name}</h3>
-            <span className="max-w-lg leading-relaxed text-primary-foreground/90">{lead.description}</span>
-            <span className="mt-1 inline-flex items-center gap-2 font-bold underline-offset-4 group-hover:underline">
-              Get a free estimate
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-            </span>
-          </div>
-        </ServiceLink>
-
-        <ul className="grid gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8">
-          {rest.map((service) => (
-            <li key={service.id}>
-              <ServiceLink id={service.id} className="group flex items-center gap-4 sm:flex-col sm:items-stretch">
-                <span className="relative block size-24 shrink-0 overflow-hidden rounded-2xl bg-secondary sm:aspect-[3/2] sm:size-auto sm:w-full">
-                  <Image
-                    src={`/images/services/${service.id}.webp`}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 96px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+      <ul className="grid gap-y-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-3">
+        <li className="mb-3 sm:col-span-2 sm:mb-0 lg:row-span-2">
+          <Link
+            href={`/services/${lead.id}`}
+            className="group relative flex h-full min-h-96 sm:max-lg:min-h-[32rem] flex-col justify-end overflow-hidden rounded-3xl bg-primary text-primary-foreground"
+          >
+            <Image
+              src={`/images/services/${lead.id}.webp`}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+            />
+            <div className="relative flex flex-col gap-2 bg-primary p-6 md:p-8">
+              <h3 className="font-heading text-3xl font-extrabold tracking-tight md:text-4xl">{lead.name}</h3>
+              <span className="max-w-lg leading-relaxed text-primary-foreground/90">{lead.description}</span>
+              <span className="mt-1 inline-flex items-center gap-2 font-bold underline-offset-4 group-hover:underline">
+                See what we take care of
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+            </div>
+          </Link>
+        </li>
+        {rest.map((service, i) => (
+          <li
+            key={service.id}
+            className={cn(i === rest.length - 1 && 'sm:max-lg:col-span-2')}
+          >
+            <Link href={`/services/${service.id}`} className="group flex items-center gap-4 sm:flex-col sm:items-stretch">
+              <span className="relative block size-24 shrink-0 overflow-hidden rounded-2xl bg-secondary sm:aspect-[3/2] sm:size-auto sm:w-full">
+                <Image
+                  src={`/images/services/${service.id}.webp`}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 96px"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+                />
+              </span>
+              <div className="flex flex-1 flex-col gap-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-heading text-xl font-extrabold tracking-tight text-primary underline-offset-4 group-hover:underline md:text-2xl">
+                    {service.name}
+                  </h3>
+                  <ArrowRight
+                    className="size-5 shrink-0 text-primary transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
                   />
-                </span>
-                <div className="flex flex-1 flex-col gap-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-heading text-xl font-extrabold tracking-tight text-primary underline-offset-4 group-hover:underline md:text-2xl">
-                      {service.name}
-                    </h3>
-                    <ArrowRight
-                      className="size-5 shrink-0 text-primary transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <span className="text-pretty leading-snug text-muted-foreground md:leading-relaxed">{service.description}</span>
-                  <span className="sr-only">Get a free estimate.</span>
                 </div>
-              </ServiceLink>
-            </li>
-          ))}
-        </ul>
-      </div>
+                <span className="text-pretty leading-snug text-muted-foreground md:leading-relaxed">{service.description}</span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
