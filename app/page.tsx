@@ -1,10 +1,10 @@
 import { BeforeAfter } from '@/components/before-after'
 import { EstimateForm } from '@/components/estimate-form'
 import { Hero } from '@/components/hero/hero'
-import { MotionProvider, Reveal } from '@/components/motion'
+import { Owner } from '@/components/owner'
 import { Process } from '@/components/process'
 import { Services } from '@/components/services'
-import { MobileCallBar, SiteFooter } from '@/components/site-footer'
+import { MobileActionBar, SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { services, site } from '@/lib/site'
 
@@ -13,6 +13,7 @@ const localBusinessJsonLd = {
   '@type': 'LocalBusiness',
   '@id': `${site.url}/#business`,
   name: site.name,
+  founder: { '@type': 'Person', name: site.owner.name },
   url: site.url,
   telephone: site.phoneE164,
   description: site.description,
@@ -29,7 +30,7 @@ const localBusinessJsonLd = {
 
 export default function Page() {
   return (
-    <MotionProvider>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd).replace(/</g, '\\u003c') }}
@@ -37,17 +38,17 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
+        <BeforeAfter />
         <Services />
         <Process />
-        <BeforeAfter />
+        <Owner />
         <section
           id="estimate"
           aria-labelledby="estimate-title"
-          className="scroll-mt-4 bg-secondary px-5 py-20 md:px-12 md:py-28 lg:px-20"
+          className="scroll-mt-16 bg-secondary px-5 py-16 md:px-12 md:py-28 lg:px-20"
         >
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-            <Reveal className="flex flex-col gap-4">
-              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Free estimate</p>
+            <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
               <h2
                 id="estimate-title"
                 className="text-balance font-heading text-4xl font-extrabold tracking-tight text-primary md:text-6xl"
@@ -58,15 +59,15 @@ export default function Page() {
                 Tell us what&apos;s going on and add a few photos if you can. We&apos;ll follow up with a free,
                 no-obligation estimate.
               </p>
-            </Reveal>
-            <Reveal delay={0.1} className="relative">
+            </div>
+            <div className="relative">
               <EstimateForm />
-            </Reveal>
+            </div>
           </div>
         </section>
       </main>
       <SiteFooter />
-      <MobileCallBar />
-    </MotionProvider>
+      <MobileActionBar />
+    </>
   )
 }

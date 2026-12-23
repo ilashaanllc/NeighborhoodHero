@@ -1,6 +1,6 @@
-import { Phone } from 'lucide-react'
+import { Camera, ClipboardList, Phone } from 'lucide-react'
 import { services, site } from '@/lib/site'
-import { Logo } from './site-header'
+import { Logo } from './logo'
 
 export function SiteFooter() {
   return (
@@ -40,23 +40,33 @@ export function SiteFooter() {
           </a>
         </div>
       </div>
-      <p className="mt-12 border-t border-background/15 pt-6 text-sm text-background/60">
+      <p className="mt-12 border-t border-background/15 pt-6 text-sm text-background/75">
         &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
       </p>
     </footer>
   )
 }
 
-export function MobileCallBar() {
+const barItem = 'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-sm font-bold'
+
+export function MobileActionBar() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
-      <a
-        href={site.phoneHref}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-accent text-base font-bold text-accent-foreground shadow-lg"
-      >
+    <nav
+      aria-label="Contact"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 gap-2 border-t border-border bg-background px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+    >
+      <a href={site.phoneHref} className={`${barItem} text-primary`}>
         <Phone className="size-5" aria-hidden="true" />
-        Call {site.phoneDisplay}
+        Call
       </a>
-    </div>
+      <a href={site.smsHref} className={`${barItem} text-primary`}>
+        <Camera className="size-5" aria-hidden="true" />
+        Text a photo
+      </a>
+      <a href="#estimate" className={`${barItem} bg-accent text-accent-foreground`}>
+        <ClipboardList className="size-5" aria-hidden="true" />
+        Estimate
+      </a>
+    </nav>
   )
 }

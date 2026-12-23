@@ -3,7 +3,6 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import { ChevronsLeftRight, ImageIcon } from 'lucide-react'
-import { Reveal } from './motion'
 
 type Slot = { src?: string; alt: string }
 
@@ -25,7 +24,7 @@ function Panel({ slot, label, tone }: { slot: Slot; label: string; tone: 'before
       }
       style={
         isBefore
-          ? { backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 18px, rgb(20 69 47 / 0.07) 18px 36px)' }
+          ? { backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 18px, rgb(25 76 41 / 0.07) 18px 36px)' }
           : undefined
       }
     >
@@ -56,20 +55,19 @@ export function BeforeAfter({
   const [position, setPosition] = useState(50)
 
   return (
-    <section id="results" aria-labelledby="results-title" className="px-5 py-20 md:px-12 md:py-28 lg:px-20">
-      <Reveal className="mb-10 flex max-w-2xl flex-col gap-4">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary">Before &amp; after</p>
+    <section id="results" aria-labelledby="results-title" className="scroll-mt-16 bg-secondary px-5 py-16 md:px-12 md:py-28 lg:px-20">
+      <div className="mb-10 flex max-w-2xl flex-col gap-4">
         <h2 id="results-title" className="text-balance font-heading text-4xl font-extrabold tracking-tight text-primary md:text-6xl">
           See the difference
         </h2>
         <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
           Drag the handle to compare.
-          {example ? ' Illustrative example images, not a specific customer project.' : null}
+          {example ? ' Example images, not a specific customer project.' : null}
         </p>
-      </Reveal>
+      </div>
 
-      <Reveal>
-        <div className="relative mx-auto aspect-[4/3] w-full max-w-5xl overflow-hidden rounded-3xl border border-border shadow-sm md:aspect-[16/9]">
+      <div>
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-5xl overflow-hidden rounded-3xl focus-within:outline-3 focus-within:outline-offset-4 focus-within:outline-ring md:aspect-[16/9]">
           <div className="absolute inset-0">
             <Panel slot={before} label="Before" tone="before" />
           </div>
@@ -106,10 +104,10 @@ export function BeforeAfter({
             value={position}
             onChange={(e) => setPosition(Number(e.target.value))}
             aria-valuetext={`${100 - position}% after shown`}
-            className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+            className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
           />
         </div>
-      </Reveal>
+      </div>
     </section>
   )
 }

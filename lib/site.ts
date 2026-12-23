@@ -7,8 +7,19 @@ export const site = {
   phoneDisplay: '972-432-6885',
   phoneHref: 'tel:+19724326885',
   phoneE164: '+1-972-432-6885',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://neighborhoodhero.example',
-} as const
+  smsHref: `sms:+19724326885?&body=${encodeURIComponent("Hi! I'd like a free estimate. Here's a photo of my yard:")}`,
+  owner: {
+    name: 'Haseeb Salman',
+    /** Path to a real photo of the owner, e.g. '/images/owner.jpg'. The NH logo shows until it is set. */
+    photo: undefined as string | undefined,
+  },
+  /** Cities served, e.g. ['Plano', 'Frisco']. The service area stays hidden while this is empty. */
+  serviceArea: [] as string[],
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://neighborhoodherollc.com',
+}
+
+/** Genuine, attributable customer reviews. The reviews section stays hidden while this is empty. */
+export const reviews: { quote: string; name: string; city?: string }[] = []
 
 export const services = [
   {

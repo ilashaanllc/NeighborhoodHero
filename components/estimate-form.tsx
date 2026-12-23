@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { CheckCircle2, ImagePlus, Loader2, Phone, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, ImagePlus, Loader2, Phone, X } from 'lucide-react'
 import { PHOTO_LIMITS, estimateSchema, fieldErrors, type EstimateErrors } from '@/lib/estimate-schema'
 import { services, site } from '@/lib/site'
 import { cn } from '@/lib/utils'
+import { SELECT_SERVICE_EVENT } from './service-link'
 
 type Photo = { id: string; file: File; preview: string }
 type Status = { state: 'idle' | 'submitting' | 'success' } | { state: 'error'; message: string }
@@ -24,7 +25,7 @@ async function compressImage(file: File): Promise<File> {
 }
 
 const inputClass =
-  'w-full min-h-12 rounded-xl border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 aria-[invalid=true]:border-destructive'
+  'w-full min-h-12 rounded-xl border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 aria-[invalid=true]:border-destructive'
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null
@@ -42,10 +43,61 @@ export function EstimateForm() {
   const [photos, setPhotos] = useState<Photo[]>([])
   const [processing, setProcessing] = useState(false)
   const [status, setStatus] = useState<Status>({ state: 'idle' })
+  // Phones show the form in two short steps; from md up both are visible at once.
+  const [step, setStep] = useState<1 | 2>(1)
+  const nextRef = useRef<HTMLButtonElement>(null)
   const photosRef = useRef(photos)
   photosRef.current = photos
 
   useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.preview)), [])
+
+  useEffect(() => {
+    const onSelect = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail
+      setStatus((s) => (s.state === 'success' ? { state: 'idle' } : s))
+      setStep(1)
+      requestAnimationFrame(() => {
+        const box = formRef.current?.querySelector<HTMLInputElement>(`input[name="services"][value="${id}"]`)
+        if (box) box.checked = true
+        setErrors((prev) => ({ ...prev, services: undefined }))
+      })
+    }
+    window.addEventListener(SELECT_SERVICE_EVENT, onSelect)
+    return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect)
+  }, [])
+
+  function focusFirstError() {
+    requestAnimationFrame(() => {
+      const invalid = Array.from(formRef.current?.querySelectorAll<HTMLElement>('[aria-invalid="true"]') ?? []).find(
+        (el) => el.offsetParent !== null,
+      )
+      const target = invalid instanceof HTMLFieldSetElement ? invalid.querySelector<HTMLElement>('input') : invalid
+      target?.focus()
+    })
+  }
+
+  function showErrors(next: EstimateErrors) {
+    setStep(next.services || next.details || next.photos ? 1 : 2)
+    focusFirstError()
+  }
+
+  function goToContact() {
+    const form = formRef.current
+    if (!form) return
+    const result = estimateSchema.safeParse(readFields(form))
+    const all = result.success ? {} : fieldErrors(result.error)
+    if (all.services || all.details) {
+      setErrors((prev) => ({ ...prev, services: all.services, details: all.details }))
+      focusFirstError()
+      return
+    }
+    setErrors((prev) => ({ ...prev, services: undefined, details: undefined }))
+    setStep(2)
+    requestAnimationFrame(() => {
+      form.scrollIntoView({ block: 'start' })
+      form.querySelector<HTMLElement>('#name')?.focus({ preventScroll: true })
+    })
+  }
 
   function readFields(form: HTMLFormElement) {
     const data = new FormData(form)
@@ -120,11 +172,15 @@ export function EstimateForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
+    // Enter pressed on the first step of the phone layout.
+    if (step === 1 && nextRef.current?.offsetParent) {
+      goToContact()
+      return
+    }
     setAttempted(true)
     const result = validate(form)
     if (!result.success) {
-      const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"]')
-      requestAnimationFrame(() => (form.querySelector<HTMLElement>('[aria-invalid="true"]') ?? firstInvalid)?.focus())
+      showErrors(fieldErrors(result.error))
       return
     }
 
@@ -144,7 +200,10 @@ export function EstimateForm() {
       const res = await fetch('/api/estimate', { method: 'POST', body })
       const json = (await res.json().catch(() => ({}))) as { error?: string; fieldErrors?: EstimateErrors }
       if (!res.ok) {
-        if (json.fieldErrors) setErrors(json.fieldErrors)
+        if (json.fieldErrors) {
+          setErrors(json.fieldErrors)
+          showErrors(json.fieldErrors)
+        }
         setStatus({ state: 'error', message: json.error ?? 'Something went wrong. Please call us instead.' })
         return
       }
@@ -152,6 +211,7 @@ export function EstimateForm() {
       setPhotos([])
       form.reset()
       setAttempted(false)
+      setStep(1)
       setStatus({ state: 'success' })
     } catch {
       setStatus({ state: 'error', message: 'Network error. Please try again or call us.' })
@@ -190,7 +250,7 @@ export function EstimateForm() {
       noValidate
       onSubmit={handleSubmit}
       onChange={(e) => attempted && validate(e.currentTarget)}
-      className="flex flex-col gap-6 rounded-3xl bg-card p-6 shadow-sm md:p-10"
+      className="relative flex scroll-mt-20 flex-col gap-6 rounded-3xl bg-card p-6 md:p-10"
       aria-describedby="estimate-required-note"
     >
       <p id="estimate-required-note" className="text-sm text-muted-foreground">
@@ -198,134 +258,157 @@ export function EstimateForm() {
         <span className="sr-only">with an asterisk</span> are required.
       </p>
 
-      <div className="grid gap-5 md:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label htmlFor="name" className="font-semibold">
-            Name <span aria-hidden="true">*</span>
-          </label>
-          <input id="name" name="name" autoComplete="name" required className={inputClass} {...err('name')} />
-          <FieldError id="name-error" message={errors.name} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="phone" className="font-semibold">
-            Phone <span aria-hidden="true">*</span>
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            placeholder="(555) 555-5555"
-            required
-            className={inputClass}
-            {...err('phone')}
-          />
-          <FieldError id="phone-error" message={errors.phone} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="font-semibold">
-            Email <span className="font-normal text-muted-foreground">(optional)</span>
-          </label>
-          <input id="email" name="email" type="email" autoComplete="email" className={inputClass} {...err('email')} />
-          <FieldError id="email-error" message={errors.email} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="address" className="font-semibold">
-            Service address <span aria-hidden="true">*</span>
-          </label>
-          <input
-            id="address"
-            name="address"
-            autoComplete="street-address"
-            required
-            className={inputClass}
-            {...err('address')}
-          />
-          <FieldError id="address-error" message={errors.address} />
-        </div>
-      </div>
+      <div className={cn('flex-col gap-6 md:flex', step === 1 ? 'flex' : 'hidden')}>
+        <fieldset className="flex flex-col gap-3" {...err('services')}>
+          <legend className="mb-3 font-semibold">
+            What do you need? <span aria-hidden="true">*</span>
+          </legend>
+          <div className="flex flex-wrap gap-2">
+            {services.map((s) => (
+              <label key={s.id} className="cursor-pointer">
+                <input type="checkbox" name="services" value={s.id} className="peer sr-only" />
+                <span className="flex min-h-11 items-center rounded-full border-2 border-input bg-card px-4 font-semibold text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">
+                  {s.name}
+                </span>
+              </label>
+            ))}
+          </div>
+          <FieldError id="services-error" message={errors.services} />
+        </fieldset>
 
-      <fieldset className="flex flex-col gap-3" {...err('services')}>
-        <legend className="mb-3 font-semibold">
-          What do you need? <span aria-hidden="true">*</span>
-        </legend>
-        <div className="flex flex-wrap gap-2">
-          {services.map((s) => (
-            <label key={s.id} className="cursor-pointer">
-              <input type="checkbox" name="services" value={s.id} className="peer sr-only" />
-              <span className="flex min-h-11 items-center rounded-full border-2 border-input bg-card px-4 font-semibold text-foreground transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2">
-                {s.name}
-              </span>
-            </label>
-          ))}
-        </div>
-        <FieldError id="services-error" message={errors.services} />
-      </fieldset>
-
-      <div className="flex flex-col gap-2">
-        <label htmlFor="details" className="font-semibold">
-          Anything we should know?
-        </label>
-        <textarea
-          id="details"
-          name="details"
-          rows={4}
-          placeholder="Yard size, problem areas, gate codes, best time to reach you…"
-          className={cn(inputClass, 'resize-y leading-relaxed')}
-          {...err('details')}
-        />
-        <FieldError id="details-error" message={errors.details} />
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <span className="font-semibold" id="photos-label">
-          Photos <span className="font-normal text-muted-foreground">(optional, up to {PHOTO_LIMITS.maxFiles})</span>
-        </span>
-        <div className="flex flex-wrap gap-3">
-          {photos.map((p) => (
-            <div key={p.id} className="relative size-24 overflow-hidden rounded-xl border border-border">
-              {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
-              <img src={p.preview} alt={`Attached photo ${p.file.name}`} className="size-full object-cover" />
-              <button
-                type="button"
-                onClick={() => removePhoto(p.id)}
-                className="absolute right-1 top-1 flex size-8 items-center justify-center rounded-full bg-foreground/80 text-background"
-                aria-label={`Remove ${p.file.name}`}
+        <div className="flex flex-col gap-3">
+          <span className="font-semibold" id="photos-label">
+            Photos <span className="font-normal text-muted-foreground">(optional, up to {PHOTO_LIMITS.maxFiles})</span>
+          </span>
+          <div className="flex flex-wrap gap-3">
+            {photos.map((p) => (
+              <div key={p.id} className="relative size-24 overflow-hidden rounded-xl border border-border">
+                {/* eslint-disable-next-line @next/next/no-img-element -- local blob preview */}
+                <img src={p.preview} alt={`Attached photo ${p.file.name}`} className="size-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => removePhoto(p.id)}
+                  className="absolute right-1 top-1 flex size-8 items-center justify-center rounded-full bg-foreground/80 text-background"
+                  aria-label={`Remove ${p.file.name}`}
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+            {photos.length < PHOTO_LIMITS.maxFiles && (
+              <label
+                className={cn(
+                  'flex size-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-input text-sm font-semibold text-primary transition-colors hover:border-primary focus-within:ring-2 focus-within:ring-ring',
+                  processing && 'pointer-events-none opacity-60',
+                )}
               >
-                <X className="size-4" aria-hidden="true" />
-              </button>
-            </div>
-          ))}
-          {photos.length < PHOTO_LIMITS.maxFiles && (
-            <label
-              className={cn(
-                'flex size-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-input text-sm font-semibold text-primary transition-colors hover:border-primary focus-within:ring-2 focus-within:ring-ring',
-                processing && 'pointer-events-none opacity-60',
-              )}
-            >
-              {processing ? (
-                <Loader2 className="size-6 animate-spin" aria-hidden="true" />
-              ) : (
-                <ImagePlus className="size-6" aria-hidden="true" />
-              )}
-              {processing ? 'Adding…' : 'Add photo'}
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                className="sr-only"
-                aria-labelledby="photos-label"
-                aria-describedby={errors.photos ? 'photos-error' : undefined}
-                onChange={(e) => {
-                  void addPhotos(e.target.files)
-                  e.target.value = ''
-                }}
-              />
-            </label>
-          )}
+                {processing ? (
+                  <Loader2 className="size-6 animate-spin" aria-hidden="true" />
+                ) : (
+                  <ImagePlus className="size-6" aria-hidden="true" />
+                )}
+                {processing ? 'Adding…' : 'Add photo'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="sr-only"
+                  aria-labelledby="photos-label"
+                  aria-describedby={errors.photos ? 'photos-error' : undefined}
+                  onChange={(e) => {
+                    void addPhotos(e.target.files)
+                    e.target.value = ''
+                  }}
+                />
+              </label>
+            )}
+          </div>
+          <FieldError id="photos-error" message={errors.photos} />
         </div>
-        <FieldError id="photos-error" message={errors.photos} />
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="details" className="font-semibold">
+            Anything we should know?
+          </label>
+          <textarea
+            id="details"
+            name="details"
+            rows={4}
+            placeholder="Yard size, problem areas, gate codes, best time to reach you…"
+            className={cn(inputClass, 'resize-y leading-relaxed')}
+            {...err('details')}
+          />
+          <FieldError id="details-error" message={errors.details} />
+        </div>
+
+        <button
+          ref={nextRef}
+          type="button"
+          onClick={goToContact}
+          disabled={processing}
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 font-bold text-primary-foreground disabled:opacity-60 md:hidden"
+        >
+          Next: your contact details
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className={cn('flex-col gap-5 md:flex', step === 2 ? 'flex' : 'hidden')}>
+        <button
+          type="button"
+          onClick={() => setStep(1)}
+          className="inline-flex min-h-11 items-center gap-2 self-start font-bold text-primary md:hidden"
+        >
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          Back to the job
+        </button>
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="flex flex-col gap-2">
+            <label htmlFor="name" className="font-semibold">
+              Name <span aria-hidden="true">*</span>
+            </label>
+            <input id="name" name="name" autoComplete="name" required className={inputClass} {...err('name')} />
+            <FieldError id="name-error" message={errors.name} />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="phone" className="font-semibold">
+              Phone <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="(555) 555-5555"
+              required
+              className={inputClass}
+              {...err('phone')}
+            />
+            <FieldError id="phone-error" message={errors.phone} />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="email" className="font-semibold">
+              Email <span className="font-normal text-muted-foreground">(optional)</span>
+            </label>
+            <input id="email" name="email" type="email" autoComplete="email" className={inputClass} {...err('email')} />
+            <FieldError id="email-error" message={errors.email} />
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="address" className="font-semibold">
+              Service address <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="address"
+              name="address"
+              autoComplete="street-address"
+              required
+              className={inputClass}
+              {...err('address')}
+            />
+            <FieldError id="address-error" message={errors.address} />
+          </div>
+        </div>
       </div>
 
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -339,7 +422,7 @@ export function EstimateForm() {
         </p>
       )}
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className={cn('flex-col gap-3 sm:flex-row sm:items-center md:flex', step === 2 ? 'flex' : 'hidden')}>
         <button
           type="submit"
           disabled={submitting || processing}
