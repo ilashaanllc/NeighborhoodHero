@@ -57,6 +57,15 @@ export function Hero() {
               <span aria-hidden="true" className="absolute -bottom-1 left-0 h-2 w-full rounded-full bg-accent md:h-3" />
             </span>
           </h1>
+          <ul className="flex flex-wrap gap-x-2 text-sm font-bold text-primary md:gap-x-3 md:text-lg">
+            {[site.region, 'Open 24/7', 'Free estimates'].map((fact, i) => (
+              <li key={fact} className="flex gap-x-2 md:gap-x-3">
+                {i > 0 && <span aria-hidden="true">&middot;</span>}
+                {i === 0 && <span className="-mr-1 hidden md:inline">Serving </span>}
+                {fact}
+              </li>
+            ))}
+          </ul>
           <p className="max-w-md text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
             Leaves, overgrowth, old junk &mdash; Neighborhood Hero clears it all and leaves your yard looking cared
             for.
