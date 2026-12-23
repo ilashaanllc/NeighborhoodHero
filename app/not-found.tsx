@@ -11,7 +11,7 @@ export default function NotFound() {
           This page got hauled away
         </h1>
         <p className="text-lg text-muted-foreground">The link may be old or mistyped.</p>
-        <Link href="/" className="inline-flex min-h-12 items-center rounded-full bg-accent px-7 font-bold text-accent-foreground">
+        <Link href="/" className="inline-flex min-h-12 items-center rounded-button bg-accent px-7 font-bold text-accent-foreground">
           Go to the home page
         </Link>
       </main>

@@ -14,6 +14,8 @@ type Vec3 = [number, number, number]
 const MAX_STEP = 0.05
 
 const LEAF_COLORS = ['#B5652F', '#8E5A2E', '#C98A3A', '#7A4A26']
+/** Brighter than the leaves on the ground, so they show against the dark green page. */
+const FALLING_COLORS = ['#F0A63C', '#E07B2A', '#FFC72C', '#C9652A']
 const PILE = { x: 2.75, z: 2.0 }
 const TREE = { x: -2.8, z: 1.4 }
 const WALK_FROM = { x: -0.1, z: 0.6 }
@@ -636,7 +638,7 @@ function FallingLeaves({ progress, time: timeRef }: { progress: ProgressRef; tim
       phase: rand(),
       spin: 0.8 + rand() * 1.6,
       sway: 0.6 + rand(),
-      color: LEAF_COLORS[Math.floor(rand() * LEAF_COLORS.length)],
+      color: FALLING_COLORS[Math.floor(rand() * FALLING_COLORS.length)],
     }))
   }, [])
 
@@ -667,7 +669,7 @@ function FallingLeaves({ progress, time: timeRef }: { progress: ProgressRef; tim
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, FALLING_LEAVES]} frustumCulled={false}>
       <circleGeometry args={[0.1, 6]} />
-      <meshStandardMaterial side={THREE.DoubleSide} roughness={0.9} />
+      <meshBasicMaterial side={THREE.DoubleSide} />
     </instancedMesh>
   )
 }

@@ -34,14 +34,14 @@ export function Owner() {
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <a
               href={site.smsHref}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-button bg-primary px-7 font-bold text-primary-foreground transition-[filter] hover:brightness-95"
             >
               <Camera className="size-5" aria-hidden="true" />
               Text a photo
             </a>
             <a
               href={site.phoneHref}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary px-7 font-bold tabular-nums text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-button border-2 border-primary px-7 font-bold tabular-nums text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               <Phone className="size-4" aria-hidden="true" />
               {site.phoneDisplay}

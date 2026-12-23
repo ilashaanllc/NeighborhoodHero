@@ -7,7 +7,7 @@ type Props = { estimateHref?: string }
 
 export function SiteFooter({ estimateHref = '#estimate' }: Props) {
   return (
-    <footer className="bg-foreground px-5 pb-28 pt-16 text-background md:px-12 md:pb-12 lg:px-20">
+    <footer className="[--ring:var(--accent)] bg-primary px-5 pb-28 pt-16 text-background md:px-12 md:pb-12 lg:px-20">
       <div className="grid gap-10 md:grid-cols-3">
         <div className="flex flex-col gap-4">
           <span className="text-background">
@@ -38,7 +38,7 @@ export function SiteFooter({ estimateHref = '#estimate' }: Props) {
           <h2 className="font-heading text-lg font-extrabold">Get in touch</h2>
           <a
             href={site.phoneHref}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 font-bold text-accent-foreground"
+            className="inline-flex min-h-12 items-center gap-2 rounded-button bg-accent px-6 font-bold text-accent-foreground"
           >
             <Phone className="size-4" aria-hidden="true" />
             {site.phoneDisplay}
@@ -60,7 +60,7 @@ export function SiteFooter({ estimateHref = '#estimate' }: Props) {
   )
 }
 
-const barItem = 'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-sm font-bold'
+const barItem = 'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-button text-sm font-bold'
 
 export function MobileActionBar({ estimateHref = '#estimate' }: Props) {
   return (

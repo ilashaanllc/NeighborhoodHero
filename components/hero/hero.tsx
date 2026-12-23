@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { useInView, useMotionValueEvent, useScroll } from 'framer-motion'
-import { ArrowDown, Hand, Phone } from 'lucide-react'
+import { Hand, Phone } from 'lucide-react'
 import { useSceneGate } from '@/hooks/use-scene-gate'
 import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -40,7 +40,7 @@ export function Hero() {
       ref={sectionRef}
       id="top"
       aria-labelledby="hero-title"
-      className={cn('relative', capability === 'static' ? 'h-auto' : 'h-[210svh]')}
+      className={cn('relative [--ring:var(--accent)] bg-primary text-primary-foreground', capability === 'static' ? 'h-auto' : 'h-[210svh]')}
     >
       <div
         className={cn(
@@ -51,37 +51,36 @@ export function Hero() {
         <div className="relative z-10 flex flex-col gap-4 px-5 pt-6 md:gap-7 md:py-12 md:pl-12 lg:pl-20">
           <h1
             id="hero-title"
-            className="text-balance font-heading text-5xl font-extrabold leading-none tracking-tight text-primary sm:text-6xl lg:text-8xl"
+            className="text-balance font-heading text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl lg:text-8xl"
           >
             Your Yard,{' '}
-            <span className="relative inline-block">
-              Rescued
-              <span aria-hidden="true" className="absolute -bottom-1 left-0 h-2 w-full rounded-full bg-accent md:h-3" />
-            </span>
+            <span className="block">Rescued</span>
           </h1>
-          <ul className="flex flex-wrap gap-x-2 text-sm font-bold text-primary md:gap-x-3 md:text-lg">
+          <ul className="flex flex-wrap gap-x-2 text-sm font-bold md:gap-x-3 md:text-lg">
             {[site.region, 'Open 24/7', 'Free estimates'].map((fact, i) => (
               <li key={fact} className="flex gap-x-2 md:gap-x-3">
                 {i > 0 && <span aria-hidden="true">&middot;</span>}
-                {i === 0 && <span className="-mr-1 hidden md:inline">Serving </span>}
-                {fact}
+                <span>
+                  {i === 0 && <span className="hidden md:inline">Serving </span>}
+                  {fact}
+                </span>
               </li>
             ))}
           </ul>
-          <p className="max-w-md text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p className="max-w-md text-pretty text-base leading-relaxed text-primary-muted md:text-lg">
             Leaves, overgrowth, old junk &mdash; Neighborhood Hero clears it all and leaves your yard looking cared
             for.
           </p>
           <div className="hidden gap-3 md:flex md:flex-wrap">
             <a
               href="#estimate"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 text-base font-bold text-accent-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex min-h-14 items-center justify-center rounded-button bg-accent px-8 text-lg font-bold text-accent-foreground transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
             >
               Free Estimate
             </a>
             <a
               href={site.phoneHref}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-base font-bold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-button px-6 text-lg font-bold tabular-nums ring-2 ring-inset ring-primary-foreground/35 transition-shadow hover:ring-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
             >
               <Phone className="size-4" aria-hidden="true" />
               Call {site.phoneDisplay}
@@ -91,8 +90,8 @@ export function Hero() {
         </div>
 
         <div className="relative min-h-0 flex-1 md:h-full">
-          {/* Leaves room for the hint on phones so it never covers the island. */}
-          <div className="absolute inset-x-0 bottom-12 top-0 md:bottom-0">
+          {/* Leaves room for the 3D button on phones so it never covers the island. */}
+          <div className={cn('absolute inset-x-0 top-0 md:bottom-0', isStatic ? 'bottom-12' : 'bottom-0')}>
             <Image
               src={posterClean ? '/images/yard-clean.webp' : '/images/yard-messy.webp'}
               alt="3D illustration of a red brick ranch house with a live oak, a driveway and a front lawn"
@@ -129,24 +128,12 @@ export function Hero() {
             <button
               type="button"
               onClick={() => setSceneForced(true)}
-              className="absolute bottom-2 left-1/2 z-20 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-card px-4 text-sm font-semibold text-foreground shadow-md ring-1 ring-border transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="absolute bottom-2 left-1/2 z-20 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-button px-4 text-sm font-semibold ring-2 ring-inset ring-primary-foreground/35 transition-shadow hover:ring-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
             >
-              <Hand className="size-4 text-primary" aria-hidden="true" />
+              <Hand className="size-4" aria-hidden="true" />
               Enable 3D rotation
             </button>
           )}
-          <div className="pointer-events-none absolute inset-x-0 bottom-2 z-20 flex flex-col items-center gap-3 px-4 md:bottom-8">
-            {!isStatic && (
-              <p className="flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm">
-                {showScene ? (
-                  <Hand className="size-4 text-primary" aria-hidden="true" />
-                ) : (
-                  <ArrowDown className="size-4 text-primary" aria-hidden="true" />
-                )}
-                {showScene ? 'Drag to spin \u00b7 Scroll to clean up' : 'Scroll to clean up the yard'}
-              </p>
-            )}
-          </div>
         </div>
       </div>
     </section>

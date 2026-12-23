@@ -104,10 +104,10 @@ export function BeforeAfter({
             <Panel slot={after} label="After" tone="after" />
           </div>
 
-          <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-card px-3 py-1 text-sm font-bold text-foreground">
+          <span className="pointer-events-none absolute left-4 top-4 rounded-md bg-card px-3 py-1 text-sm font-bold text-foreground">
             Before
           </span>
-          <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
+          <span className="pointer-events-none absolute right-4 top-4 rounded-md bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
             After
           </span>
 

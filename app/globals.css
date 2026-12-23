@@ -25,6 +25,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-primary-muted: var(--primary-muted);
+  --radius-button: 0.625rem;
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -34,29 +37,30 @@
 }
 
 /*
-  Palette: deep green #194C29, leaf orange #E8772E, cream #FAF7F0,
-  ink #10261B, white #FFFFFF.
+  Palette, from the caped-hero logo: forest #0B3B24, gold #FFC72C, white,
+  pale leaf #EEF4EA, ink #10261B.
 */
 :root {
   color-scheme: light;
-  --background: #faf7f0;
+  --background: #ffffff;
   --foreground: #10261b;
   --card: #ffffff;
   --card-foreground: #10261b;
   --popover: #ffffff;
   --popover-foreground: #10261b;
-  --primary: #194c29;
-  --primary-foreground: #faf7f0;
-  --secondary: #efe9dc;
-  --secondary-foreground: #194c29;
-  --muted: #efe9dc;
+  --primary: #0b3b24;
+  --primary-foreground: #ffffff;
+  --primary-muted: #c9dccb;
+  --secondary: #eef4ea;
+  --secondary-foreground: #0b3b24;
+  --muted: #eef4ea;
   --muted-foreground: #45584d;
-  --accent: #e8772e;
+  --accent: #ffc72c;
   --accent-foreground: #10261b;
   --destructive: #b3261e;
-  --border: #ddd5c4;
-  --input: #c9bfab;
-  --ring: #e8772e;
+  --border: #d5e0d0;
+  --input: #a9bba6;
+  --ring: #0b3b24;
   --radius: 1rem;
 }
 
