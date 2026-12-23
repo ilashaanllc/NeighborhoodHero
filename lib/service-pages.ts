@@ -62,11 +62,18 @@ export const servicePages: Record<ServiceId, ServicePage> = {
     ],
   },
   'tree-trimming': {
-    heading: 'Tree trimming that opens the place up',
-    intro: 'Overgrown limbs shaped back and cleared from roofs and walkways, so your property stays safe and polished.',
+    heading: 'Tree trimming and removal, stump and all',
+    intro: 'From one limb over the roof to a whole tree. We cut it, haul it away and leave the yard clean.',
     metaDescription:
-      'Tree pruning and trimming for homes and businesses. Limbs shaped back and cleared from roofs and walkways. Free estimates.',
-    included: ['Overgrown limbs shaped back', 'Branches cleared from the roof', 'Walkways and driveways opened up', 'Cut branches hauled away'],
+      'Tree trimming, tree removal, stump grinding and storm cleanup for homes and businesses. Branches hauled away. Free estimates.',
+    included: [
+      'Trimming and pruning',
+      'Dead or broken limbs removed',
+      'Branches cleared from roofs and driveways',
+      'Whole trees taken down',
+      'Stumps ground down',
+      'Storm debris hauled away',
+    ],
     photoTips: [
       'The whole tree, from far enough back to see the top',
       'The limbs you want gone',
@@ -75,7 +82,7 @@ export const servicePages: Record<ServiceId, ServicePage> = {
     faqs: [
       {
         q: 'What happens to the branches you cut?',
-        a: 'We take them with us when the work is done.',
+        a: 'We haul every branch away and sweep the yard before we leave.',
       },
       {
         q: 'A limb is touching a power line. What should I do?',

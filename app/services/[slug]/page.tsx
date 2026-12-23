@@ -24,9 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {}
   const description = servicePages[service.id].metaDescription
   const url = `/services/${service.id}`
-  const title = `${service.name} | ${site.name}`
+  const title = `${service.name} in ${site.region} | ${site.name}`
   return {
-    title: service.name,
+    title: `${service.name} in ${site.region}`,
     description,
     alternates: { canonical: url },
     openGraph: { type: 'website', url, siteName: site.name, title, description, images: [ogImage] },
@@ -49,6 +49,7 @@ export default async function ServicePage({ params }: Props) {
         name: service.name,
         description: page.metaDescription,
         url,
+        areaServed: site.serviceArea.map((name) => ({ '@type': 'City', name })),
         provider: { '@type': 'LocalBusiness', '@id': `${site.url}/#business`, name: site.name, telephone: site.phoneE164 },
       },
       {

@@ -3,7 +3,7 @@ export const site = {
   shortName: 'Neighborhood Hero',
   tagline: 'Your Yard, Rescued',
   description:
-    'Neighborhood Hero LLC handles lawn care, tree trimming, leaf cleanup, junk removal, fence painting and full yard cleanups. Request a free estimate or call 972-603-6284.',
+    'Neighborhood Hero LLC serves Dallas Fort Worth with lawn care, tree trimming, leaf cleanup, junk removal, fence painting and full yard cleanups. Request a free estimate or call 972-603-6284.',
   phoneDisplay: '972-603-6284',
   phoneHref: 'tel:+19726036284',
   phoneE164: '+1-972-603-6284',
@@ -13,8 +13,22 @@ export const site = {
     /** Path to a real photo of the owner, e.g. '/images/owner.jpg'. The NH logo shows until it is set. */
     photo: undefined as string | undefined,
   },
-  /** Cities served, e.g. ['Plano', 'Frisco']. The service area stays hidden while this is empty. */
-  serviceArea: [] as string[],
+  region: 'Dallas Fort Worth',
+  serviceArea: [
+    'Dallas',
+    'Fort Worth',
+    'Arlington',
+    'Irving',
+    'Plano',
+    'Garland',
+    'Grand Prairie',
+    'Mesquite',
+    'Frisco',
+    'McKinney',
+    'Carrollton',
+    'Richardson',
+  ],
+  hours: 'Open 24 hours, 7 days a week',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://neighborhoodherollc.com',
 }
 
@@ -26,14 +40,26 @@ export const ogImage = {
 }
 
 /**
- * Copied word for word from the business's previous website, which gives no customer names.
+ * Copied word for word from the tree service page of the business's previous website.
  * TODO before launch: the owner must confirm these are from real customers, or empty this list.
  * The reviews section stays hidden while the list is empty.
  */
 export const reviews: { quote: string; name: string; city?: string }[] = [
-  { quote: 'Haseeb was responsive, fair, and made our front yard look new again.', name: 'Local homeowner' },
-  { quote: 'The edging and cleanup were excellent. Very professional and easy to schedule.', name: 'Residential customer' },
-  { quote: 'Great communication and clean work for our small commercial property.', name: 'Small business client' },
+  {
+    quote: 'Big limb was hanging over our roof after a storm. They had it down and cleaned up the same day.',
+    name: 'Michael R.',
+    city: 'Plano',
+  },
+  {
+    quote: 'Trimmed four oaks in the front yard and you could not tell anyone had been there. Yard was spotless.',
+    name: 'Denise T.',
+    city: 'Arlington',
+  },
+  {
+    quote: 'Gave me the price before he started and that is what I paid. Took the stump out too.',
+    name: 'Carlos M.',
+    city: 'Fort Worth',
+  },
 ]
 
 /** Finished jobs. The photos already carry their own Before and After labels. */
@@ -59,7 +85,7 @@ export const services = [
   {
     id: 'tree-trimming',
     name: 'Tree Trimming',
-    description: 'Overgrown limbs shaped back, cleared from roofs and walkways.',
+    description: 'Overgrown limbs shaped back, whole trees removed and stumps ground down.',
   },
   {
     id: 'leaf-cleanup',

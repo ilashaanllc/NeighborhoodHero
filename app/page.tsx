@@ -13,6 +13,8 @@ const localBusinessJsonLd = {
   '@type': 'LocalBusiness',
   '@id': `${site.url}/#business`,
   name: site.name,
+  areaServed: site.serviceArea.map((name) => ({ '@type': 'City', name })),
+  openingHours: 'Mo-Su 00:00-23:59',
   founder: { '@type': 'Person', name: site.owner.name },
   url: site.url,
   telephone: site.phoneE164,

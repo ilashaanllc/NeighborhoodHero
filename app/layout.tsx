@@ -20,7 +20,7 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Lawn Care, Tree Trimming & Junk Removal`,
+    default: `${site.name} | Yard & Tree Service in ${site.region}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

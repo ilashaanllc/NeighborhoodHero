@@ -25,9 +25,10 @@ export function Owner() {
           </p>
           {serviceArea.length > 0 && (
             <p className="max-w-xl leading-relaxed">
-              <strong>Serving</strong> {serviceArea.join(', ')}
+              <strong>Serving {site.region} and surrounding areas:</strong> {serviceArea.join(', ')}.
             </p>
           )}
+          <p className="font-bold text-primary">{site.hours}</p>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <a
               href={site.smsHref}
