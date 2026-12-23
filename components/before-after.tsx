@@ -1,0 +1,115 @@
+'use client'
+
+import Image from 'next/image'
+import { useState } from 'react'
+import { ChevronsLeftRight, ImageIcon } from 'lucide-react'
+import { Reveal } from './motion'
+
+type Slot = { src?: string; alt: string }
+
+/**
+ * Pass real project photos via `before.src` / `after.src` (same aspect ratio,
+ * ideally taken from the same spot). Until then, labelled placeholders render.
+ */
+function Panel({ slot, label, tone }: { slot: Slot; label: string; tone: 'before' | 'after' }) {
+  if (slot.src) {
+    return <Image src={slot.src} alt={slot.alt} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-cover" />
+  }
+  const isBefore = tone === 'before'
+  return (
+    <div
+      className={
+        isBefore
+          ? 'flex h-full w-full items-center justify-center bg-secondary text-secondary-foreground'
+          : 'flex h-full w-full items-center justify-center bg-primary text-primary-foreground'
+      }
+      style={
+        isBefore
+          ? { backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 18px, rgb(20 69 47 / 0.07) 18px 36px)' }
+          : undefined
+      }
+    >
+      <div className="flex flex-col items-center gap-2 px-6 text-center">
+        <ImageIcon className="size-8 opacity-70" aria-hidden="true" />
+        <p className="font-heading text-xl font-extrabold">{label} photo</p>
+        <p className="text-sm opacity-80">Placeholder &mdash; add a real project photo</p>
+      </div>
+    </div>
+  )
+}
+
+export function BeforeAfter({
+  before = {
+    src: '/images/yard-before.png',
+    alt: 'Example: a Texas brick ranch home with an overgrown lawn covered in leaves, fallen branches, a tire and scrap lumber',
+  },
+  after = {
+    src: '/images/yard-after.png',
+    alt: 'Example: the same style of home with a freshly mowed lawn, trimmed shrubs, a pruned live oak and no debris',
+  },
+  example = true,
+}: {
+  before?: Slot
+  after?: Slot
+  example?: boolean
+}) {
+  const [position, setPosition] = useState(50)
+
+  return (
+    <section id="results" aria-labelledby="results-title" className="px-5 py-20 md:px-12 md:py-28 lg:px-20">
+      <Reveal className="mb-10 flex max-w-2xl flex-col gap-4">
+        <p className="text-sm font-semibold uppercase tracking-widest text-primary">Before &amp; after</p>
+        <h2 id="results-title" className="text-balance font-heading text-4xl font-extrabold tracking-tight text-primary md:text-6xl">
+          See the difference
+        </h2>
+        <p className="text-pretty text-lg leading-relaxed text-muted-foreground">
+          Drag the handle to compare.
+          {example ? ' Illustrative example images, not a specific customer project.' : null}
+        </p>
+      </Reveal>
+
+      <Reveal>
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-5xl overflow-hidden rounded-3xl border border-border shadow-sm md:aspect-[16/9]">
+          <div className="absolute inset-0">
+            <Panel slot={before} label="Before" tone="before" />
+          </div>
+          <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>
+            <Panel slot={after} label="After" tone="after" />
+          </div>
+
+          <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-card px-3 py-1 text-sm font-bold text-foreground">
+            Before
+          </span>
+          <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-accent px-3 py-1 text-sm font-bold text-accent-foreground">
+            After
+          </span>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 w-1 -translate-x-1/2 bg-card"
+            style={{ left: `${position}%` }}
+          >
+            <span className="absolute left-1/2 top-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-card bg-accent text-accent-foreground shadow-lg">
+              <ChevronsLeftRight className="size-5" />
+            </span>
+          </div>
+
+          <label htmlFor="before-after-range" className="sr-only">
+            Compare before and after. Slide to reveal more of the after photo.
+          </label>
+          <input
+            id="before-after-range"
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={position}
+            onChange={(e) => setPosition(Number(e.target.value))}
+            aria-valuetext={`${100 - position}% after shown`}
+            className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+          />
+        </div>
+      </Reveal>
+    </section>
+  )
+}
