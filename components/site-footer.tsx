@@ -16,6 +16,11 @@ export function SiteFooter({ estimateHref = '#estimate' }: Props) {
           <p className="max-w-xs leading-relaxed text-background/75">
             Lawn care, tree trimming, leaf cleanup, junk removal, fence painting and yard cleanups.
           </p>
+          <p className="max-w-xs leading-relaxed text-background/75">
+            Serving {site.region} and surrounding areas.
+            <br />
+            {site.hours}.
+          </p>
         </div>
         <nav aria-label="Services">
           <h2 className="mb-4 font-heading text-lg font-extrabold">Services</h2>

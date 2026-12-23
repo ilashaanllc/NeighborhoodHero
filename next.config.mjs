@@ -3,6 +3,10 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
+  async redirects() {
+    // Landing page of the previous website, likely still used by Google Ads. Query strings (gclid) are kept.
+    return [{ source: '/tree-service', destination: '/services/tree-trimming', permanent: false }]
+  },
   async headers() {
     return [
       {
